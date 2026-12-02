@@ -30,5 +30,5 @@ Quién puede ver un proyecto:
 
 ## Ver también
 
-- [Cómo crear un proyecto](como-crear-un-proyecto)
-- [Gestión de tareas de proyectos](gestion-de-tareas-de-proyectos)
+- [Cómo crear un proyecto](https://facturascripts.com/publicaciones/como-crear-un-proyecto)
+- [Gestión de tareas de proyectos](https://facturascripts.com/publicaciones/gestion-de-tareas-de-proyectos)

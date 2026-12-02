@@ -13,7 +13,7 @@ Bajo el selector aparecen el nombre del proyecto (con enlace a su ficha), su des
 
 ## 🧱 Columnas y tarjetas
 
-Hay una columna por cada [fase de tarea](fases-de-tareas) (por defecto Pendiente, Procesando, Completado y Cancelada) y un contador con las tareas que contiene. Cada tarjeta muestra el título de la tarea, que abre su ficha, y el usuario asignado.
+Hay una columna por cada [fase de tarea](https://facturascripts.com/publicaciones/fases-de-tareas) (por defecto Pendiente, Procesando, Completado y Cancelada) y un contador con las tareas que contiene. Cada tarjeta muestra el título de la tarea, que abre su ficha, y el usuario asignado.
 
 ## 🖱️ Cambiar la fase de una tarea
 
@@ -23,5 +23,5 @@ Arrastra la tarjeta a otra columna y la tarea cambia de fase automáticamente.
 
 ## Ver también
 
-- [Gestión de tareas de proyectos](gestion-de-tareas-de-proyectos)
-- [Fases de tareas](fases-de-tareas)
+- [Gestión de tareas de proyectos](https://facturascripts.com/publicaciones/gestion-de-tareas-de-proyectos)
+- [Fases de tareas](https://facturascripts.com/publicaciones/fases-de-tareas)

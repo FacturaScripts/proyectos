@@ -6,7 +6,14 @@
             "ordernum": 5,
             "keywords": "kanban, proyectos, tareas, fases, arrastrar",
             "controllers": "KanbanProyectos",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5195,
+            "assets": {
+                "Assets/kanban-proyecto.png": {
+                    "url": "/MyFiles/2026/12/9263_forja_u8rmztjvy1_kanban_proyecto.png?myft=abea1776e519a2a544043324bcb574fde523c45c0e36cc9ff9f9da198c79f003",
+                    "sha256": "0f6f5c89885f4d3af21b53baa376aa6cba2a190ac367684919726c913e40a920"
+                }
+            }
         },
         "notas-y-usuarios-del-proyecto.md": {
             "title": "Notas y usuarios de un proyecto",
@@ -14,7 +21,18 @@
             "ordernum": 6,
             "keywords": "proyectos, notas, usuarios, proyecto privado, permisos",
             "controllers": "EditProyecto,EditNotaProyecto",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5196,
+            "assets": {
+                "Assets/notas-proyecto.png": {
+                    "url": "/MyFiles/2026/12/9264_forja_u663ugg1ce_notas_proyecto.png?myft=c43d9b56dacebeffbf3c451fd0c51e985080d242408713f72af5950b39e9ad0d",
+                    "sha256": "aa57ff73bfa0e83c2cb72ff43949855f1eabb001ad3836e41f393787f4ef1adf"
+                },
+                "Assets/usuarios-proyecto.png": {
+                    "url": "/MyFiles/2026/12/9265_forja_ddehbp6jpx_usuarios_proyecto.png?myft=e61ad393803dc558882409b0d9cfa2411b3359dc7da6e4da223c999f00bed0d0",
+                    "sha256": "04a787e180fbe90814a58b7b625cdf94650c3536eaed0eca49f51201326bafa6"
+                }
+            }
         }
     },
     "Dev": {}
