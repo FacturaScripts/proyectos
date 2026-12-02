@@ -24,8 +24,14 @@ package-lock.json
 
 # ia
 .codex
-.claude
 # IA
-CLAUDE.md
-/.claude
 .codex
+
+# IA: lo local de Claude Code y de Codex no se versiona; sí sus skills (.agents/skills, con enlace desde .claude/skills)
+/.claude/*
+!/.claude/skills
+/.agents/*
+!/.agents/skills
+/CLAUDE.local.md
+/AGENTS.override.md
+__pycache__/

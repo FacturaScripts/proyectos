@@ -25,13 +25,20 @@ use FacturaScripts\Dinamic\Model\Proyecto;
 use FacturaScripts\Plugins\Proyectos\Model\Proyecto as BaseProyecto;
 
 /**
- * Description of ProjectCodeGenerator
+ * Genera el nombre automático de un proyecto a partir del patrón de los ajustes
+ * (proyectos.patron, longnumero y reiniciar_patron_anualmente).
  *
  * @author Carlos Garcia Gomez      <carlos@facturascripts.com>
  * @author Daniel Fernández Giménez <daniel.fernandez@athosonline.com>
  */
 class ProjectCodeGenerator
 {
+    /**
+     * Asigna a nombre del proyecto el código siguiente según el patrón configurado.
+     * Con reinicio anual, el número se calcula entre los proyectos de la misma empresa y año.
+     *
+     * @param BaseProyecto $project Proyecto al que se le asigna el nombre.
+     */
     public static function new(BaseProyecto &$project)
     {
         $patron = Tools::settings('proyectos', 'patron', 'PR-{ANYO}-{NUM}');

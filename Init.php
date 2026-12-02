@@ -63,7 +63,12 @@ use FacturaScripts\Dinamic\Model\UserProyecto;
  */
 final class Init extends InitClass
 {
+    /** @var string Nombre del rol que se crea con los permisos del plugin. */
     const ROLE_NAME = 'Proyectos';
+
+    /**
+     * Registra la API, las extensiones y los Mod de cabecera del plugin.
+     */
 
     public function init(): void
     {
@@ -107,10 +112,16 @@ final class Init extends InitClass
         }
     }
 
+    /**
+     * No hace nada: al desinstalar se conservan las tablas y los datos.
+     */
     public function uninstall(): void
     {
     }
 
+    /**
+     * Crea o actualiza tablas (en orden de dependencia), migraciones, ajustes, rol y notificaciones.
+     */
     public function update(): void
     {
         // init models de este plugin, en orden de dependencia
@@ -146,6 +157,9 @@ final class Init extends InitClass
         $this->updateEmailNotifications();
     }
 
+    /**
+     * Crea el rol Proyectos y sus permisos sobre los controladores del plugin, en una transacción.
+     */
     private function createRoleForPlugin(): void
     {
         // init models before transaction
@@ -198,6 +212,10 @@ final class Init extends InitClass
         $db->commit();
     }
 
+    /**
+     * Inicializa los modelos de Servicios y FacturasProgramadas (si están activos),
+     * porque sus tablas se extienden con idproyecto y deben existir antes que los documentos.
+     */
     private function initModelsFromOtherPlugins(): void
     {
         // el plugin Servicios añade idservicio a los documentos de venta,
@@ -216,6 +234,9 @@ final class Init extends InitClass
         }
     }
 
+    /**
+     * Guarda los valores por defecto del patrón de código de proyecto.
+     */
     private function setupSettings(): void
     {
         Tools::settings('proyectos', 'patron', 'PR-{ANYO}-{NUM}');
@@ -224,6 +245,9 @@ final class Init extends InitClass
         Tools::settingsSave();
     }
 
+    /**
+     * Crea, desactivadas, las notificaciones de correo de tareas si no existen.
+     */
     private function updateEmailNotifications(): void
     {
         $notificationModel = new EmailNotification();

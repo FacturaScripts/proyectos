@@ -1,0 +1,58 @@
+# Flujos principales
+
+## Vincular y desvincular documentos
+
+`Lib/ProjectDocumentLinker.php` es el único punto que escribe `idproyecto` desde la ficha (`EditProyecto::linkUpAction` y `unlinkUpAction`) y la API (`Controller/ApiVincularProyecto.php`, `POST|PUT /api/3/vincularProyecto` con `modelo`, `id` e `idproyecto`; vacío o `null` desvincula).
+
+- Hace un `UPDATE` directo, sin `save()`. Motivo: poder vincular facturas emitidas, presupuestos aceptados o asientos de ejercicios cerrados, que `save()` rechaza (`fc5a778`; antes `ad1387f`, tarea 1425). Ver [Decisiones/0001](Decisiones/0001-vincular-sin-save.md).
+- Después recalcula stock y totales del proyecto nuevo y del anterior.
+- Modelos permitidos: los ocho de compra y venta más `Asiento` (constante `MODELS`).
+- Desde el propio documento, el Mod de cabecera guarda `idproyecto` en `applyBefore()` y la extensión `BusinessDocument::saveUpdate()` recalcula (`52d0e13`).
+- Agrupar documentos de proyectos distintos deja `idproyecto = null` en el nuevo (`Extension/Controller/DocumentStitcher.php`, `aedaf4b`).
+
+## Totales
+
+`Lib/ProjectTotalManager::recalculate()` suma compras (facturas, albaranes, pedidos) y ventas (presupuestos, pedidos, albaranes, facturas) del proyecto y guarda `totalpendientefacturar` (neto de presupuestos, pedidos y albaranes, nunca negativo).
+
+- Un documento con hijos solo cuenta lo que no han consumido los hijos **del mismo proyecto**: `max(0, total_padre - total_hijos)`. Así no se cuenta dos veces un albarán ya facturado (`5af9fc1`, `8cabc54`, `676759c`). Ver [Decisiones/0002](Decisiones/0002-totales-restando-hijos.md).
+- Las compras no incluyen presupuestos.
+- Termina con `$project->save()`.
+
+## Stock del proyecto
+
+`Lib/ProjectStockManager::rebuild()` borra y reconstruye `proyectos_stocks` a partir de las líneas de los documentos del proyecto y de sus documentos hijos sin proyecto (los creados al agrupar). Solo actúa si el ajuste `proyectos.stock` está activo.
+
+- `actualizastock` 1 o -1 suma o resta a `cantidad`; 2 va a `pterecibir`; -2 a `reservada`.
+- Se ignoran productos sin stock o inexistentes.
+- Ajuste `burnstock`: `Extension/Model/Stock.php` resta de `disponible` del almacén lo disponible de los proyectos; el Cron vuelve a guardar todos los stocks para aplicarlo.
+
+## Estado de proyecto desde las tareas
+
+`TareaProyecto::save()` cambia el estado del proyecto según la fase:
+
+1. Fase predeterminada: el proyecto vuelve al estado predeterminado.
+2. Fase sin `idestado`: no hace nada.
+3. Fase sin `tipo`: el proyecto toma el `idestado` de la fase.
+4. Fase con `tipo`: `checkOtherTasks()` mira si todas las tareas están en esa fase y, si no, `deepTaskCheck()` pasa el proyecto al estado de la fase completada cuando todas están completadas o canceladas.
+
+También fija `fechacompletado` al entrar en una fase completada y envía correos (`new-task-user`, `new-task-status`, desactivados por defecto) al asignar usuario o cambiar de fase.
+
+## Adjuntos
+
+`Lib/ProjectAttachmentManager` mantiene `proyectos.numdocs` (`cde4326`). Lo disparan la extensión de `AttachedFileRelation` (alta y baja), la migración única y el Cron mensual (para los borrados en cascada, que no pasan por el modelo). Actualiza solo esa columna, sin `save()`. Ver [Decisiones/0003](Decisiones/0003-numdocs-mantenido-por-extension.md).
+
+## Código de proyecto
+
+`Lib/ProjectCodeGenerator::new()` rellena `nombre` si está vacío con el patrón `proyectos.patron` (por defecto `PR-{ANYO}-{NUM}`; también `{ANYO2}`, `{MES}`, `{DIA}`, `{0NUM}`) y `longnumero`. Con `reiniciar_patron_anualmente` busca el mayor número entre proyectos de la misma empresa y año con el mismo prefijo; sin él usa `count() + 1` (`b1d45d0`, `bf6101e`).
+
+## Cron
+
+`Cron.php`, trabajo `project-stock-update` cada mes: para cada proyecto recalcula adjuntos, stock y totales; si `burnstock`, regraba el stock; limpia la caché. Historia: empezó procesando todos, se limitó a 10 y 50 proyectos por tanda (`2048ac8`, `1f50c41`) y se volvió a procesar todos (`bf719a0`); el periodo se cambió después (`588de56`).
+
+## Kanban
+
+`Controller/KanbanProyectos.php` muestra las tareas de un proyecto por fase (SortableJS). Mover una tarea exige permiso de modificación, token válido, proyecto visible y editable (`e917f0e`, `30db375`).
+
+## Al cambiarlo
+
+Cualquier cambio en cómo se guarda un documento con proyecto debe seguir llamando a `rebuild()` y `recalculate()`. Prueba con `Test/main/ProjectTotalManagerTest.php` y `Test/main/ProjectDocumentLinkerTest.php`.

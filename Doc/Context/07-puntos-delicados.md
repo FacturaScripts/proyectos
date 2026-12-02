@@ -1,0 +1,12 @@
+# Puntos delicados
+
+- **Escritura directa de `idproyecto`.** `ProjectDocumentLinker::link()` salta `save()` a propósito. No lo sustituyas por `save()`: fallaría con documentos no editables y asientos cerrados.
+- **Recalcular en cadena.** Cada guardado de un documento con proyecto dispara `rebuild()` (borra y reconstruye el stock del proyecto) y `recalculate()` (carga todos los documentos y llama a `Proyecto::save()`). Con proyectos grandes es caro.
+- **Totales.** La resta de hijos solo cuenta los del mismo proyecto; si el hijo está en otro proyecto o sin proyecto, el padre cuenta entero. Esta lógica se corrigió varias veces (`676759c`, `5af9fc1`, `8cabc54`); hay tests.
+- **Acciones de `EditProyecto`.** La denegación de acceso de `loadData()` llega después de las acciones, por eso se comprueba antes (`62e2e5b`, cambio marcado como «requiere pruebas exhaustivas»). Los commits `720bb29` a `559551c` muestran errores de sintaxis al copiar código de `EditCliente`.
+- **Orden de `Init::update()`.** Las tablas de Servicios y FacturasProgramadas deben existir antes de comprobar los documentos (`3540826`); los modelos se inicializan antes de abrir la transacción del rol (`44035ac`).
+- **Cron.** Carga todos los proyectos y regraba todo el stock si `burnstock`; limpia toda la caché. Ya se probó limitarlo por tandas y se volvió atrás (`bf719a0`).
+- **`Extension/Model/Stock.php`.** Resta de `disponible` en cada guardado; depende de que el core recalcule `disponible` antes. No se ha comprobado aquí.
+- **Fases.** `FaseTarea::save()` quita el `tipo` a las demás fases: un tipo solo puede estar en una.
+- **Versión.** La de `facturascripts.ini` la suben los revisores.
+- **Traducciones.** Solo se conserva `es_ES` (`56a8249`).

@@ -35,6 +35,9 @@ use FacturaScripts\Dinamic\Model\Stock;
  */
 class Cron extends CronClass
 {
+    /**
+     * Cada mes recalcula adjuntos, stock y totales de todos los proyectos y limpia la caché.
+     */
     public function run(): void
     {
         $this->job('project-stock-update')
@@ -57,6 +60,9 @@ class Cron extends CronClass
             });
     }
 
+    /**
+     * Vuelve a guardar todos los stocks, por lotes de 50, para aplicar el descuento del stock de proyectos.
+     */
     protected function updateStock(): void
     {
         $offset = 0;

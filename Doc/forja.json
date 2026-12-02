@@ -1,0 +1,21 @@
+{
+    "User": {
+        "kanban-de-proyectos.md": {
+            "title": "Kanban de proyectos",
+            "title_short": "Kanban",
+            "ordernum": 5,
+            "keywords": "kanban, proyectos, tareas, fases, arrastrar",
+            "controllers": "KanbanProyectos",
+            "visibility": true
+        },
+        "notas-y-usuarios-del-proyecto.md": {
+            "title": "Notas y usuarios de un proyecto",
+            "title_short": "Notas y usuarios",
+            "ordernum": 6,
+            "keywords": "proyectos, notas, usuarios, proyecto privado, permisos",
+            "controllers": "EditProyecto,EditNotaProyecto",
+            "visibility": true
+        }
+    },
+    "Dev": {}
+}

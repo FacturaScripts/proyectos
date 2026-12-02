@@ -35,18 +35,18 @@ use FacturaScripts\Dinamic\Model\PresupuestoProveedor;
 use FacturaScripts\Dinamic\Model\StockProyecto;
 
 /**
- * Description of ProjectStockManager
+ * Reconstruye el stock de un proyecto (proyectos_stocks) a partir de las líneas de sus documentos.
  *
  * @author Carlos Garcia Gomez <carlos@facturascripts.com>
  */
 class ProjectStockManager
 {
     /**
-     * Recalculate the project stock.
+     * Recalcula el stock del proyecto. Si el ajuste proyectos.stock está desactivado no hace nada.
      *
-     * @param int $idproyecto
+     * @param int $idproyecto Identificador del proyecto.
      *
-     * @return bool
+     * @return bool Siempre true.
      */
     public static function rebuild($idproyecto): bool
     {

@@ -30,12 +30,18 @@ use FacturaScripts\Dinamic\Model\PresupuestoCliente;
 use FacturaScripts\Dinamic\Model\Proyecto;
 
 /**
- * Description of ProjectTotalManager
+ * Calcula los totales de compras, ventas y pendiente de facturar de un proyecto.
+ * Los documentos con hijos del mismo proyecto solo aportan la parte no consumida por ellos.
  *
  * @author Carlos Garcia Gomez <carlos@facturascripts.com>
  */
 class ProjectTotalManager
 {
+    /**
+     * Recalcula y guarda los totales del proyecto. Si el proyecto no existe no hace nada.
+     *
+     * @param int $idproyecto Identificador del proyecto.
+     */
     public static function recalculate(int $idproyecto): void
     {
         $project = new Proyecto();
