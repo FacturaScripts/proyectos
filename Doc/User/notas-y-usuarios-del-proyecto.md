@@ -1,34 +1,31 @@
-Cada proyecto tiene sus propias **notas** y puede restringirse a una lista de **usuarios**.
+Las **notas** dejan apuntes del avance de un proyecto, y los **usuarios** controlan quién puede ver un proyecto privado.
 
-## 📝 Notas del proyecto
+## 📝 Añadir una nota
 
-En la ficha del proyecto abre la pestaña **Notas**. Verás la fecha, el usuario que la escribió y, si la nota es de una tarea concreta, la tarea.
+Abre el proyecto y entra en su pestaña **Notas**.
 
-![Notas de un proyecto](../Assets/notas-proyecto.png)
+![Notas de un proyecto](../Assets/notas-y-usuarios-del-proyecto/01-notas.png)
 
-1. Pulsa el botón verde **+** y escribe la descripción.
-2. Opcionalmente, indica la tarea a la que se refiere.
-3. Guarda. La fecha y el usuario se rellenan solos y no se pueden modificar.
+1. Botón **+**: abre el formulario de una nota nueva.
+2. **Descripción**: el texto de la nota (obligatorio).
+3. **Tarea**: opcional, para ligar la nota a una tarea del proyecto.
 
-El número junto a **Notas** en el menú lateral indica cuántas hay.
+La fecha y el usuario se rellenan solos. Las notas de una tarea también se ven en su ficha.
 
-## 👥 Usuarios del proyecto
+## 👥 Quién puede ver un proyecto
 
-La pestaña **Usuarios** permite dar acceso a un proyecto a usuarios concretos.
+- Los administradores del programa y el **Administrador** del proyecto lo ven siempre.
+- Si el proyecto **no es privado**, lo ven los usuarios de la misma empresa.
+- Si es **privado**, solo lo ven, además, los usuarios que añadas en la pestaña **Usuarios**. Esa pestaña solo aparece en proyectos privados.
 
-![Usuarios de un proyecto](../Assets/usuarios-proyecto.png)
+![Usuarios de un proyecto privado](../Assets/notas-y-usuarios-del-proyecto/02-usuarios.png)
 
-Pulsa **Añadir**, elige el usuario y guarda.
+1. **Añadir**: crea una fila nueva.
+2. **Usuario**: elige quién tendrá acceso y pulsa **Guardar**.
 
-Quién puede ver un proyecto:
-
-- Los administradores y el usuario responsable del proyecto, siempre.
-- Si el proyecto no está marcado como **Privado**, los usuarios de su misma empresa (o cualquiera, si el usuario no tiene empresa asignada).
-- Si es **Privado**, solo los usuarios añadidos en esta pestaña.
-
-> ⚠️ Un proyecto privado no aparece en el Kanban ni en los listados a quienes no tengan acceso.
+> ⚠️ Un proyecto privado no aparece en el Kanban ni en los listados de quien no tenga acceso. Cada usuario lo encuentra en la pestaña **Privado** del listado.
 
 ## Ver también
 
-- [Cómo crear un proyecto](https://facturascripts.com/publicaciones/como-crear-un-proyecto)
-- [Gestión de tareas de proyectos](https://facturascripts.com/publicaciones/gestion-de-tareas-de-proyectos)
+- [Cómo crear un proyecto](como-crear-un-proyecto.md)
+- [Gestión de tareas de proyectos](gestion-de-tareas-de-proyectos.md)

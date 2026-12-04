@@ -1,5 +1,85 @@
 {
     "User": {
+        "como-crear-un-proyecto.md": {
+            "title": "Cómo crear un proyecto",
+            "title_short": "Crear un proyecto",
+            "ordernum": 1,
+            "keywords": "proyectos, crear proyecto, proyecto privado, gestión de proyectos",
+            "controllers": "ListProyecto,EditProyecto",
+            "visibility": true,
+            "idpublication": 2651,
+            "assets": {
+                "Assets/como-crear-un-proyecto/01-listado.png": {
+                    "url": "/MyFiles/2026/12/9517_forja_zgbzblvjay_01_listado.png?myft=0b2c997754ba0eae81fa4552f06bc920e422866c188c09fc029553af08b37805",
+                    "sha256": "bdaace5b393ad91a66d2c3d38c1d98f669942c5f537170d2c6366e25f7fc5d80"
+                },
+                "Assets/como-crear-un-proyecto/02-formulario.png": {
+                    "url": "/MyFiles/2026/12/9518_forja_22q5b7tv93_02_formulario.png?myft=cc6d9e8ec08909285211e40c58a10ac98be3fb425447581f119ad9597fb18a4a",
+                    "sha256": "16d0edc013c7fa631ff0c8fd945ee789c1131c54f03d6348e7a37708704fdd5c"
+                },
+                "Assets/como-crear-un-proyecto/03-pestanas.png": {
+                    "url": "/MyFiles/2026/12/9519_forja_hxnf5qiv2n_03_pestanas.png?myft=aebbf75d6ac3e1e887917dbdba91aaa355e57d00ff91bee0d594cc699defc989",
+                    "sha256": "9711cf3f423359d14019056df3a48f8758910100c16d9bf30472dc5667818900"
+                }
+            }
+        },
+        "estados-de-proyectos.md": {
+            "title": "Estados de proyectos",
+            "title_short": "Estados de proyectos",
+            "ordernum": 2,
+            "keywords": "proyectos, estados, editable, filtro",
+            "controllers": "AdminProyectos,ListProyecto",
+            "visibility": true,
+            "idpublication": 2653,
+            "assets": {
+                "Assets/estados-de-proyectos/01-estados.png": {
+                    "url": "/MyFiles/2026/12/9520_forja_hetbaxlbne_01_estados.png?myft=bb9537928e059241bb7cefef2940026faa6bfa91f478bef1fa4ea153f6ad97f2",
+                    "sha256": "a1e4f9a2284fa5990b849eee9c2b115fbf44842486fda6ce6b0bd3bea5ceef05"
+                },
+                "Assets/estados-de-proyectos/02-filtro-estado.png": {
+                    "url": "/MyFiles/2026/12/9521_forja_pqtkcbrnky_02_filtro_estado.png?myft=e97d3ea98a7d3b1a9a0f1a00266cc989455cd9cbd6565451396323ec63277932",
+                    "sha256": "bc969d3a3a7d6a7f3c47b42960152c23779e55ea26d6a43031cdc1a7a5f853a4"
+                }
+            }
+        },
+        "gestion-de-tareas-de-proyectos.md": {
+            "title": "Gestión de tareas de proyectos",
+            "title_short": "Gestión de tareas",
+            "ordernum": 3,
+            "keywords": "proyectos, tareas, importar tareas, mis tareas",
+            "controllers": "EditProyecto,EditTareaProyecto,ListTareaProyecto",
+            "visibility": true,
+            "idpublication": 2652,
+            "assets": {
+                "Assets/gestion-de-tareas-de-proyectos/01-pestana-tareas.png": {
+                    "url": "/MyFiles/2026/12/9522_forja_hauefaxo7l_01_pestana_tareas.png?myft=6db97e4d400c2df013339caa7f06b87ecaa7a81746c275f835de12f61cf0144a",
+                    "sha256": "7a7646c2b2b770fbeb8a1948c6b9df8dcf8d5e61bee0d8c176dc56ce5861c955"
+                },
+                "Assets/gestion-de-tareas-de-proyectos/02-formulario-tarea.png": {
+                    "url": "/MyFiles/2026/12/9523_forja_ibpbknvmm0_02_formulario_tarea.png?myft=12a709a11112be1f65f661af5384b5d9fc54c11bb67c626932644bd82c02c808",
+                    "sha256": "df7aa2459953f559888619f2fc1d1d1f3533d5b374b62b632e309f25109f2bd6"
+                },
+                "Assets/gestion-de-tareas-de-proyectos/03-listado-tareas.png": {
+                    "url": "/MyFiles/2026/12/9524_forja_7k6uvekchn_03_listado_tareas.png?myft=2b82feeca2a2283bd247a54b32259216c756fcc50b694ec28ddafe7aa21f5624",
+                    "sha256": "1b481523a3058faefe7317fee244d696c081a440b6fa64f8eed3e63733d550fa"
+                }
+            }
+        },
+        "fases-de-tareas.md": {
+            "title": "Fases de tareas",
+            "title_short": "Fases de tareas",
+            "ordernum": 4,
+            "keywords": "proyectos, fases, tareas, estado del proyecto",
+            "controllers": "AdminProyectos",
+            "visibility": true,
+            "idpublication": 2654,
+            "assets": {
+                "Assets/fases-de-tareas/01-fases.png": {
+                    "url": "/MyFiles/2026/12/9525_forja_vcglcpucxd_01_fases.png?myft=89712825f8cec2e0972c4b86b203abe6ac4e730f464bb0c1351f988bf5b73580",
+                    "sha256": "8678871fd0d9a51c3cf3cd66c6f2faa3cdd95a5ce2ae0b2f9133a63ece8be3d5"
+                }
+            }
+        },
         "kanban-de-proyectos.md": {
             "title": "Kanban de proyectos",
             "title_short": "Kanban",
@@ -9,9 +89,9 @@
             "visibility": true,
             "idpublication": 5195,
             "assets": {
-                "Assets/kanban-proyecto.png": {
-                    "url": "/MyFiles/2026/12/9263_forja_u8rmztjvy1_kanban_proyecto.png?myft=abea1776e519a2a544043324bcb574fde523c45c0e36cc9ff9f9da198c79f003",
-                    "sha256": "0f6f5c89885f4d3af21b53baa376aa6cba2a190ac367684919726c913e40a920"
+                "Assets/kanban-de-proyectos/01-kanban.png": {
+                    "url": "/MyFiles/2026/12/9526_forja_t8f9ndhuwa_01_kanban.png?myft=ee4010d0dfc28f5d1ee2f3fb4fe6820dccc1aed838f56e22a6345f48027d4648",
+                    "sha256": "3a34f05af1a9497714c8465fa6e2ba7b635c4592195c3e10a0e0040ba95dd50e"
                 }
             }
         },
@@ -24,15 +104,46 @@
             "visibility": true,
             "idpublication": 5196,
             "assets": {
-                "Assets/notas-proyecto.png": {
-                    "url": "/MyFiles/2026/12/9264_forja_u663ugg1ce_notas_proyecto.png?myft=c43d9b56dacebeffbf3c451fd0c51e985080d242408713f72af5950b39e9ad0d",
-                    "sha256": "aa57ff73bfa0e83c2cb72ff43949855f1eabb001ad3836e41f393787f4ef1adf"
+                "Assets/notas-y-usuarios-del-proyecto/01-notas.png": {
+                    "url": "/MyFiles/2026/12/9527_forja_xkokzs8yuc_01_notas.png?myft=e2edcf51c9e5d71a5ea1267589ec9aa4072688913873b82fc947a6c6c22020ba",
+                    "sha256": "b7239e32a04ddd88cbfaf6383fa1568cc4e28a6380186b90fcd68944184e8aac"
                 },
-                "Assets/usuarios-proyecto.png": {
-                    "url": "/MyFiles/2026/12/9265_forja_ddehbp6jpx_usuarios_proyecto.png?myft=e61ad393803dc558882409b0d9cfa2411b3359dc7da6e4da223c999f00bed0d0",
-                    "sha256": "04a787e180fbe90814a58b7b625cdf94650c3536eaed0eca49f51201326bafa6"
+                "Assets/notas-y-usuarios-del-proyecto/02-usuarios.png": {
+                    "url": "/MyFiles/2026/12/9528_forja_rvmgg4hts0_02_usuarios.png?myft=04248047a69b954ad93d9330943bb83f8ddc90fcf5aa0aebfa88d2f199835378",
+                    "sha256": "fa69b186e61d22dfe5d5599005679a8e1c20b7ec4134cdf490678f566e4dc109"
                 }
             }
+        },
+        "agrupar-documentos-por-proyectos.md": {
+            "title": "Agrupar Documentos (Presupuestos, Pedidos, Facturas o Albaranes) por Proyectos",
+            "title_short": "Agrupar documentos de compra y venta",
+            "ordernum": 100,
+            "keywords": "facturas, albaranes, proyectos, gestión de proyectos, plugin Proyectos, vincular documentos",
+            "controllers": "EditProyecto",
+            "visibility": true,
+            "idpublication": 1195,
+            "assets": {
+                "Assets/agrupar-documentos-por-proyectos/01-presupuestos.png": {
+                    "url": "/MyFiles/2026/12/9529_forja_9to9lu4y3n_01_presupuestos.png?myft=1051e76e854fcacc69fbb6cdaf2648d159e257c1c2444deac469bd1d73686ef0",
+                    "sha256": "3970898cb7abd156c09c0647a6a5b471063f258e8097e38d0018b50a10591393"
+                },
+                "Assets/agrupar-documentos-por-proyectos/02-vincular.png": {
+                    "url": "/MyFiles/2026/12/9530_forja_sv6y2liepp_02_vincular.png?myft=48c43259ea34fdff15e6ff228b6b09b5ec7cbece5af72f640b9120f9081c3931",
+                    "sha256": "400a908ca963a0363f71b7115a73b6b8d6e38ea24f0a97689ec48ae7e623b946"
+                },
+                "Assets/agrupar-documentos-por-proyectos/03-totales.png": {
+                    "url": "/MyFiles/2026/12/9531_forja_6iy85jvbvr_03_totales.png?myft=210b6e5823ebc652aa800b012db00998553728965fd0e9fb7cf3870184ca1526",
+                    "sha256": "de8813baa1f3646a84dba548b527eb0b0de21ec145d5fbe7b43b6869c631c4ea"
+                }
+            }
+        },
+        "cronjobs-del-plugin-proyectos.md": {
+            "title": "Cronjobs del plugin Proyectos",
+            "title_short": "Cronjobs del plugin Proyectos",
+            "ordernum": 101,
+            "keywords": "proyectos, cron, stock, totales",
+            "visibility": true,
+            "idpublication": 4667
         }
     },
     "Dev": {}
