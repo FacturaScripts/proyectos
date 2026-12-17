@@ -19,6 +19,7 @@
 
 namespace FacturaScripts\Plugins\Proyectos\Controller;
 
+use Closure;
 use FacturaScripts\Core\DataSrc\Agentes;
 use FacturaScripts\Core\DataSrc\Almacenes;
 use FacturaScripts\Core\DataSrc\Divisas;
@@ -26,20 +27,25 @@ use FacturaScripts\Core\DataSrc\Empresas;
 use FacturaScripts\Core\DataSrc\FormasPago;
 use FacturaScripts\Core\DataSrc\GruposClientes;
 use FacturaScripts\Core\DataSrc\Series;
+use FacturaScripts\Core\Lib\Calculator;
 use FacturaScripts\Core\Lib\ExtendedController\DocFilesTrait;
 use FacturaScripts\Core\Lib\ExtendedController\EditController;
 use FacturaScripts\Core\Lib\ExtendedController\EditView;
 use FacturaScripts\Core\Lib\ExtendedController\ListBusinessActionTrait;
 use FacturaScripts\Core\Lib\InvoiceOperation;
 use FacturaScripts\Core\Model\Asiento;
+use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
+use FacturaScripts\Dinamic\Lib\ExportManager;
 use FacturaScripts\Dinamic\Lib\ProjectDocumentLinker;
 use FacturaScripts\Dinamic\Lib\ProjectStockManager;
 use FacturaScripts\Dinamic\Lib\ProjectTotalManager;
 use FacturaScripts\Dinamic\Model\EstadoAT;
 use FacturaScripts\Dinamic\Model\EstadoDocumento;
 use FacturaScripts\Dinamic\Model\FaseTarea;
+use FacturaScripts\Dinamic\Model\FormaPago;
+use FacturaScripts\Dinamic\Model\PresupuestoCliente;
 use FacturaScripts\Dinamic\Model\Proyecto;
 
 /**
@@ -341,6 +347,17 @@ class EditProyecto extends EditController
 
         if ($modelName === 'PresupuestoCliente') {
             $this->listView($viewName)->addOrderBy(['finoferta'], 'expiration');
+            // enlaces y no acciones: el PDF se abre en otra pestaña y la descarga del Excel no deja el spinner activo
+            $url = 'EditProyecto?code=' . rawurlencode((string)$this->request->queryOrInput('code')) . '&action=export-estimations-';
+            foreach (['PDF' => 'fa-solid fa-file-pdf', 'XLS' => 'fa-solid fa-file-excel'] as $option => $icon) {
+                $this->tab($viewName)->addButton([
+                    'action' => $url . $option,
+                    'icon' => $icon,
+                    'label' => 'estimations-' . strtolower($option),
+                    'target' => $option === 'PDF' ? '_blank' : '',
+                    'type' => 'link',
+                ]);
+            }
         }
 
         $this->addCommonViewFilters($viewName, $modelName);
@@ -588,6 +605,21 @@ class EditProyecto extends EditController
     }
 
     /**
+     * Exporta los presupuestos de venta del proyecto en PDF o XLS.
+     *
+     * @param string $action
+     */
+    protected function execAfterAction($action)
+    {
+        if (in_array($action, ['export-estimations-PDF', 'export-estimations-XLS'], true)) {
+            $this->exportEstimationsAction(substr($action, -3));
+            return;
+        }
+
+        parent::execAfterAction($action);
+    }
+
+    /**
      * Ejecuta las acciones previas a la carga de datos. Si el usuario no puede ver el proyecto,
      * muestra la página de acceso denegado y detiene la ejecución, para que no se carguen ni
      * exporten sus pestañas.
@@ -668,6 +700,124 @@ class EditProyecto extends EditController
             default:
                 return parent::execPreviousAction($action);
         }
+    }
+
+    /**
+     * Exporta cada presupuesto de venta del proyecto con sus líneas y totales, y al final un resumen con el total
+     * de cada presupuesto, el desglose de impuestos y retenciones de todos ellos y sus formas de pago.
+     *
+     * @param string $option formato de exportación (PDF o XLS).
+     */
+    protected function exportEstimationsAction(string $option): void
+    {
+        $project = $this->getModel();
+        $where = [Where::eq('idproyecto', $project->idproyecto)];
+        $estimations = PresupuestoCliente::all($where, ['fecha' => 'ASC', 'idpresupuesto' => 'ASC'], 0, 0);
+        if (empty($estimations)) {
+            Tools::log()->warning('no-data');
+            return;
+        }
+
+        $this->setTemplate(false);
+        $export = new ExportManager();
+        $export->setCompany($project->idempresa);
+        $export->newDoc($option, $project->nombre);
+
+        $rows = [];
+        $sum = ['neto' => 0.0, 'impuestos' => 0.0, 'totalirpf' => 0.0, 'total' => 0.0];
+        $taxes = [];
+        $retentions = [];
+        $payments = [];
+        foreach ($estimations as $doc) {
+            $export->addBusinessDocPage($doc);
+
+            $row = [
+                'codigo' => $doc->codigo,
+                'fecha' => $doc->fecha,
+                'neto' => $doc->neto,
+                'impuestos' => $doc->totaliva + $doc->totalrecargo,
+                'totalirpf' => $doc->totalirpf,
+                'total' => $doc->total,
+            ];
+            foreach (array_keys($sum) as $key) {
+                $sum[$key] += $row[$key];
+                $row[$key] = Tools::money($row[$key], $doc->coddivisa);
+            }
+            $rows[] = $row;
+
+            $subtotals = Calculator::getSubtotals($doc, $doc->getLines());
+            foreach ($subtotals['iva'] as $key => $iva) {
+                $taxes[$key] ??= ['iva' => $iva['iva'], 'neto' => 0.0, 'totaliva' => 0.0, 'recargo' => $iva['recargo'], 'totalrecargo' => 0.0];
+                $taxes[$key]['neto'] += $iva['neto'];
+                $taxes[$key]['totaliva'] += $iva['totaliva'];
+                $taxes[$key]['totalrecargo'] += $iva['totalrecargo'];
+            }
+            // para el cliente cuenta el porcentaje, no el código de retención
+            foreach ($subtotals['retenciones'] as $ret) {
+                $key = (string)$ret['irpf'];
+                $retentions[$key] ??= ['irpf' => $ret['irpf'], 'neto' => 0.0, 'totalirpf' => 0.0];
+                $retentions[$key]['neto'] += $ret['neto'];
+                $retentions[$key]['totalirpf'] += $ret['totalirpf'];
+            }
+            $payments[$doc->codpago] = $doc->codpago;
+        }
+
+        $rows[] = ['codigo' => Tools::trans('total'), 'fecha' => ''] + array_map(fn($v) => Tools::money($v), $sum);
+        // ExportManager usa la etiqueta como clave de columna: las filas y la alineación van por etiqueta
+        $table = function (array $headers, array $rows, array $right, string $title) use ($export) {
+            $labels = array_map(fn($key) => Tools::trans($key), $headers);
+            $rows = array_map(fn($row) => array_combine($labels, array_map(fn($key) => $row[$key] ?? '', array_keys($headers))), $rows);
+            $options = array_fill_keys(array_map(fn($key) => $labels[$key], $right), ['display' => 'right']);
+            $export->addTablePage(array_values($labels), $rows, $options, Tools::trans($title));
+        };
+
+        // el resumen empieza en otra página con el título del proyecto: el PDF del core ya cambia de página en cada
+        // tabla, pero PlantillasPDF sigue en la del último presupuesto y con su cabecera. ExportManager no lo expone.
+        if ($option === 'PDF' && Plugins::isEnabled('PlantillasPDF')) {
+            $engine = Closure::bind(fn() => static::$engine, null, ExportManager::class)();
+            Closure::bind(function () use ($project) {
+                $this->template->setHeaderTitle($project->nombre, true);
+                $this->template->headerModel = null;
+                $this->template->isBusinessDoc = false;
+                $this->template->mpdf->AddPage('', '', 1);
+            }, $engine, get_class($engine))();
+        }
+
+        $table(['codigo' => 'code', 'fecha' => 'date', 'neto' => 'net', 'impuestos' => 'taxes', 'totalirpf' => 'irpf', 'total' => 'total'],
+            $rows, ['neto', 'impuestos', 'totalirpf', 'total'], 'estimations');
+
+        $taxRows = [];
+        foreach ($taxes as $tax) {
+            $taxRows[] = [
+                'neto' => Tools::money($tax['neto']),
+                'iva' => Tools::number($tax['iva']) . ' %',
+                'totaliva' => Tools::money($tax['totaliva']),
+                'recargo' => Tools::number($tax['recargo']) . ' %',
+                'totalrecargo' => Tools::money($tax['totalrecargo']),
+            ];
+        }
+        foreach ($retentions as $ret) {
+            $taxRows[] = [
+                'neto' => Tools::money($ret['neto']),
+                'iva' => Tools::trans('irpf') . ' ' . Tools::number($ret['irpf']) . ' %',
+                'totaliva' => Tools::money($ret['totalirpf']),
+                'recargo' => '',
+                'totalrecargo' => '',
+            ];
+        }
+        $table(['neto' => 'tax-base', 'iva' => 'tax', 'totaliva' => 'amount', 'recargo' => 're', 'totalrecargo' => 'surcharge'],
+            $taxRows, ['neto', 'iva', 'totaliva', 'recargo', 'totalrecargo'], 'taxes');
+
+        $paymentRows = [];
+        foreach ($payments as $codpago) {
+            $payment = new FormaPago();
+            if ($payment->load($codpago)) {
+                $paymentRows[] = ['descripcion' => $payment->descripcion, 'iban' => $payment->getBankAccount()->getIban(true)];
+            }
+        }
+        $table(['descripcion' => 'payment-method', 'iban' => 'bank-account'], $paymentRows, [], 'payment-method');
+
+        $export->show($this->response);
     }
 
     /**
