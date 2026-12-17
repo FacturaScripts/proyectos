@@ -28,6 +28,7 @@ use FacturaScripts\Dinamic\Model\Proyecto;
  * el bloque «Proyectos» con los proyectos de cada cliente vinculado a la conversación (fsc.related.customers): solo
  * los que el usuario puede ver (Proyecto::visibleProjectsSql()), primero los abiertos y luego los más recientes, y
  * como mucho MAX_PROJECTS por cliente. Si un cliente tiene más, el bloque enlaza a la pestaña de proyectos de su ficha.
+ * Si no hay ningún proyecto que mostrar, el bloque no se añade, y los clientes sin proyectos no salen en él.
  * Solo se carga si WhatsAppClient está activo (Init::init()).
  *
  * @author Daniel Fernández Giménez <contacto@danielfg.es>
@@ -39,7 +40,8 @@ class WaClientChat
 
     /**
      * Añade el bloque «Proyectos» detrás de los del plugin (archivos tiene el orden 30), si el usuario tiene acceso
-     * a los proyectos y la conversación tiene algún cliente vinculado.
+     * a los proyectos y los clientes vinculados a la conversación tienen algún proyecto que pueda ver. Si no hay
+     * ninguno, el bloque no se muestra.
      *
      * @return Closure
      */
@@ -50,13 +52,22 @@ class WaClientChat
                 return;
             }
 
+            // sin proyectos que mostrar, el bloque queda oculto
+            $where = [
+                Where::in('codcliente', array_keys($this->related['customers'])),
+                Where::in('idproyecto', Proyecto::visibleProjectsSql($this->user, $this->db())),
+            ];
+            if (Proyecto::count($where) === 0) {
+                return;
+            }
+
             $this->addInfoBlock('projects', 'Block/WaClientChatProjects.html.twig', 100);
         };
     }
 
     /**
-     * Devuelve, por cada cliente vinculado a la conversación, sus proyectos visibles para el usuario. Cada elemento
-     * tiene:
+     * Devuelve, por cada cliente vinculado a la conversación con algún proyecto visible para el usuario, esos
+     * proyectos (los clientes sin proyectos no se incluyen). Cada elemento tiene:
      * - customer: el cliente.
      * - projects: sus proyectos (Proyecto[]), como mucho MAX_PROJECTS.
      * - count: el total de proyectos suyos que puede ver el usuario.
@@ -78,10 +89,15 @@ class WaClientChat
                     Where::eq('codcliente', $customer->codcliente),
                     Where::in('idproyecto', $visible),
                 ];
+                $count = Proyecto::count($where);
+                if ($count === 0) {
+                    continue;
+                }
+
                 $list[] = [
                     'customer' => $customer,
                     'projects' => Proyecto::all($where, $orderBy, 0, $limit),
-                    'count' => Proyecto::count($where),
+                    'count' => $count,
                     'url' => $customer->url() . '&activetab=ListProyecto',
                 ];
             }

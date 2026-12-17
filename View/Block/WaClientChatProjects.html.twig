@@ -5,7 +5,8 @@
  * Extension/Controller/WaClientChat.php al final del lateral. Por cada cliente vinculado a la conversación
  * (fsc.customerProjects()) muestra su nombre, enlazado a su ficha, y sus proyectos visibles para el usuario: nombre,
  * estado con su color (clase de Bootstrap) y fecha. Como mucho salen MAX_PROJECTS por cliente; si tiene más, un enlace «Ver todos» lleva a
- * la pestaña de proyectos de la ficha del cliente.
+ * la pestaña de proyectos de la ficha del cliente. Solo se añade si hay algún proyecto, y solo salen los clientes que
+ * tienen alguno.
  * Plegable y cerrado por defecto, como los bloques de WhatsAppClient: la cabecera muestra cuántos proyectos hay y el
  * JavaScript del chat recuerda si el usuario lo deja abierto (data-wa-collapse).
  * @author Daniel Fernández Giménez <contacto@danielfg.es>
@@ -32,31 +33,27 @@
                     <a href="{{ item.customer.url() }}" class="text-reset">{{ item.customer.nombre }}</a>
                 </div>
             {% endif %}
-            {% if item.projects is empty %}
-                <div class="card-body py-2 small text-muted">{{ trans('no-data') }}</div>
-            {% else %}
-                <ul class="list-group list-group-flush small">
-                    {% for project in item.projects %}
-                        {% set status = project.getStatus() %}
-                        <li class="list-group-item d-flex align-items-center gap-2">
-                            <a href="{{ project.url() }}" class="text-truncate flex-grow-1"
-                               title="{{ project.descripcion ?: project.nombre }}">{{ project.nombre }}</a>
-                            {% if status.nombre %}
-                                {# el color del estado es una clase de Bootstrap: primary, success, danger... #}
-                                <span class="badge text-bg-{{ status.color ?: 'light' }} text-nowrap">{{ status.nombre }}</span>
-                            {% endif %}
-                            <small class="text-muted text-nowrap">{{ project.fecha|date('d-m-Y') }}</small>
-                        </li>
-                    {% endfor %}
-                </ul>
-                {% if item.count > item.projects|length %}
-                    <div class="card-body py-2 small text-muted">
-                        <a href="{{ item.url }}">
-                            {{ trans('view-all') }} ({{ item.count }})
-                            <i class="fa-solid fa-up-right-from-square ms-1"></i>
-                        </a>
-                    </div>
-                {% endif %}
+            <ul class="list-group list-group-flush small">
+                {% for project in item.projects %}
+                    {% set status = project.getStatus() %}
+                    <li class="list-group-item d-flex align-items-center gap-2">
+                        <a href="{{ project.url() }}" class="text-truncate flex-grow-1"
+                           title="{{ project.descripcion ?: project.nombre }}">{{ project.nombre }}</a>
+                        {% if status.nombre %}
+                            {# el color del estado es una clase de Bootstrap: primary, success, danger... #}
+                            <span class="badge text-bg-{{ status.color ?: 'light' }} text-nowrap">{{ status.nombre }}</span>
+                        {% endif %}
+                        <small class="text-muted text-nowrap">{{ project.fecha|date('d-m-Y') }}</small>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if item.count > item.projects|length %}
+                <div class="card-body py-2 small text-muted">
+                    <a href="{{ item.url }}">
+                        {{ trans('view-all') }} ({{ item.count }})
+                        <i class="fa-solid fa-up-right-from-square ms-1"></i>
+                    </a>
+                </div>
             {% endif %}
         {% endfor %}
     </div>
