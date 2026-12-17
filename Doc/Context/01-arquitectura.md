@@ -12,7 +12,7 @@ El plugin añade proyectos al core: un proyecto agrupa tareas, notas, usuarios a
 - `Extension/`:
   - `Table/*.xml` añaden `idproyecto` (con clave ajena `ON DELETE SET NULL`) a presupuestos, pedidos, albaranes y facturas de cliente y proveedor, asientos, `serviciosat` y `facturascli_prog`.
   - `XMLView/*.xml` añaden la columna y el filtro de proyecto a listados y fichas.
-  - `Controller/*.php` añaden la pestaña de proyectos a `EditCliente`, la de stock a `EditProducto`, el filtro a `ListAsiento`, el autocompletado de proyectos a las fichas de documentos (trait `ProjectControllerSalesPurchases`) y el soporte a `NewServicioAT`, `DocumentStitcher` y `Randomizer`, y el bloque de proyectos del lateral de `WaClientChat` (WhatsAppClient).
+  - `Controller/*.php` añaden la pestaña de proyectos a `EditCliente`, la de stock a `EditProducto`, el filtro a `ListAsiento`, el autocompletado de proyectos a las fichas de documentos (trait `ProjectControllerSalesPurchases`) y el soporte a `NewServicioAT`, `DocumentStitcher`, `CopyModel` (copia el proyecto al duplicar) y `Randomizer`, y el bloque de proyectos del lateral de `WaClientChat` (WhatsAppClient).
   - `Model/Base/BusinessDocument.php` recalcula stock y totales al actualizar o borrar un documento; `Model/Stock.php` descuenta el stock de proyecto (ajuste `burnstock`); `Model/AttachedFileRelation.php` mantiene `numdocs`; `Model/FacturaProgramada.php` copia el proyecto a la factura generada.
 - `Mod/`: `SalesHeaderHTMLMod`, `PurchasesHeaderHTMLMod` y `AccountingHeaderHTMLMod` pintan el campo proyecto en el modal de detalles del documento (autocompletado con `Assets/JS/AutocompleteProject.js`) y lo guardan en `applyBefore()`.
 - `Cron.php`: trabajo mensual `project-stock-update`.

@@ -21,6 +21,8 @@ Abre el proyecto y entra en el grupo **Compras** o **Ventas** de la izquierda; e
 
 También puedes hacerlo al revés: abre el documento, pulsa **Detalle** en su cabecera, elige el **Proyecto** en el campo correspondiente y guarda. Con el botón de la ✕ de ese campo lo quitas.
 
+Al **duplicar** un documento de compra o venta, la copia queda vinculada al mismo proyecto que el original.
+
 ## 💶 Totales del proyecto
 
 La ficha del proyecto resume las compras, lo pendiente de facturar y las ventas.
