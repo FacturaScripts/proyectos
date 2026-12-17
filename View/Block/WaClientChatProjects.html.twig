@@ -1,0 +1,63 @@
+{#
+ * This file is part of Proyectos plugin for FacturaScripts
+ * Copyright (C) 2026 Carlos Garcia Gomez <carlos@facturascripts.com>
+ * Bloque «Proyectos» del lateral de la conversación de WhatsApp (WaClientChat, plugin WhatsAppClient), que añade
+ * Extension/Controller/WaClientChat.php al final del lateral. Por cada cliente vinculado a la conversación
+ * (fsc.customerProjects()) muestra su nombre, enlazado a su ficha, y sus proyectos visibles para el usuario: nombre,
+ * estado con su color (clase de Bootstrap) y fecha. Como mucho salen MAX_PROJECTS por cliente; si tiene más, un enlace «Ver todos» lleva a
+ * la pestaña de proyectos de la ficha del cliente.
+ * Plegable y cerrado por defecto, como los bloques de WhatsAppClient: la cabecera muestra cuántos proyectos hay y el
+ * JavaScript del chat recuerda si el usuario lo deja abierto (data-wa-collapse).
+ * @author Daniel Fernández Giménez <contacto@danielfg.es>
+#}
+{% set customerProjects = fsc.customerProjects() %}
+{% set total = 0 %}
+{% for item in customerProjects %}
+    {% set total = total + item.count %}
+{% endfor %}
+<div class="card shadow-sm" id="waProjectsBlock">
+    <button type="button" class="card-header wa-collapse-toggle collapsed" data-bs-toggle="collapse"
+            data-bs-target="#waBlockProjects" aria-expanded="false" aria-controls="waBlockProjects">
+        <span class="flex-grow-1"><i class="fa-brands fa-stack-overflow me-1"></i>{{ trans('projects') }}</span>
+        {% if total > 0 %}
+            <span class="badge text-bg-light me-2">{{ total }}</span>
+        {% endif %}
+        <i class="fa-solid fa-chevron-down wa-collapse-icon"></i>
+    </button>
+    <div class="collapse" id="waBlockProjects" data-wa-collapse="projects">
+        {% for item in customerProjects %}
+            {# con varios clientes, cada uno lleva su cabecera #}
+            {% if customerProjects|length > 1 %}
+                <div class="card-body py-2 small fw-semibold border-bottom bg-light">
+                    <a href="{{ item.customer.url() }}" class="text-reset">{{ item.customer.nombre }}</a>
+                </div>
+            {% endif %}
+            {% if item.projects is empty %}
+                <div class="card-body py-2 small text-muted">{{ trans('no-data') }}</div>
+            {% else %}
+                <ul class="list-group list-group-flush small">
+                    {% for project in item.projects %}
+                        {% set status = project.getStatus() %}
+                        <li class="list-group-item d-flex align-items-center gap-2">
+                            <a href="{{ project.url() }}" class="text-truncate flex-grow-1"
+                               title="{{ project.descripcion ?: project.nombre }}">{{ project.nombre }}</a>
+                            {% if status.nombre %}
+                                {# el color del estado es una clase de Bootstrap: primary, success, danger... #}
+                                <span class="badge text-bg-{{ status.color ?: 'light' }} text-nowrap">{{ status.nombre }}</span>
+                            {% endif %}
+                            <small class="text-muted text-nowrap">{{ project.fecha|date('d-m-Y') }}</small>
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% if item.count > item.projects|length %}
+                    <div class="card-body py-2 small text-muted">
+                        <a href="{{ item.url }}">
+                            {{ trans('view-all') }} ({{ item.count }})
+                            <i class="fa-solid fa-up-right-from-square ms-1"></i>
+                        </a>
+                    </div>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>

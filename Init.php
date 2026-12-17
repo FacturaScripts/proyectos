@@ -67,7 +67,8 @@ final class Init extends InitClass
     const ROLE_NAME = 'Proyectos';
 
     /**
-     * Registra la API, las extensiones y los Mod de cabecera del plugin.
+     * Registra la API, las extensiones y los Mod de cabecera del plugin. Las extensiones de Randomizer y de
+     * WhatsAppClient solo se cargan si esos plugins están activos.
      */
 
     public function init(): void
@@ -109,6 +110,11 @@ final class Init extends InitClass
 
         if (Plugins::isEnabled('Randomizer')) {
             $this->loadExtension(new Extension\Controller\Randomizer());
+        }
+
+        // bloque de proyectos de los clientes en la pantalla de la conversación de WhatsApp
+        if (Plugins::isEnabled('WhatsAppClient')) {
+            $this->loadExtension(new Extension\Controller\WaClientChat());
         }
     }
 
