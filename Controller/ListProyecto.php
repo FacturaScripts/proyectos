@@ -58,6 +58,7 @@ class ListProyecto extends ListController
             ->addOrderBy(['nombre'], 'name')
             ->addOrderBy(['totalcompras'], 'total-purchases')
             ->addOrderBy(['totalventas'], 'total-sales')
+            ->addOrderBy(['beneficio'], 'profits')
             ->addSearchFields(['nombre', 'descripcion']);
 
         // filtros
@@ -153,6 +154,7 @@ class ListProyecto extends ListController
             ->addOrderBy(['nombre'], 'name')
             ->addOrderBy(['totalcompras'], 'total-purchases')
             ->addOrderBy(['totalventas'], 'total-sales')
+            ->addOrderBy(['beneficio'], 'profits')
             ->addSearchFields(['nombre', 'descripcion']);
         // sólo estados no editables
         $where = [
