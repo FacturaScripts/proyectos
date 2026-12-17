@@ -21,6 +21,10 @@ Abre el proyecto y entra en el grupo **Compras** o **Ventas** de la izquierda; e
 
 También puedes hacerlo al revés: abre el documento, pulsa **Detalle** en su cabecera, elige el **Proyecto** en el campo correspondiente y guarda. Con el botón de la ✕ de ese campo lo quitas.
 
+En los asientos el campo **Proyecto** está en la propia cabecera. Puedes elegirlo también antes de guardar el documento o el asiento.
+
+> El campo **Proyecto** solo aparece cuando hay al menos un proyecto creado.
+
 ## 💶 Totales del proyecto
 
 La ficha del proyecto resume las compras, lo pendiente de facturar y las ventas.

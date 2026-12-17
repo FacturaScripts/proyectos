@@ -68,8 +68,13 @@ class AccountingHeaderHTMLMod implements AccountingModInterface
 
     private static function proyecto(Asiento $model): string
     {
-        $value = '';
+        // sin proyectos no hay nada que buscar, salvo que el asiento ya tenga uno
         $project = new Proyecto();
+        if (empty($model->idproyecto) && $project->count() === 0) {
+            return '';
+        }
+
+        $value = '';
         if ($model->idproyecto && $project->load($model->idproyecto)) {
             $value = $project->idproyecto . ' | ' . $project->nombre;
         }

@@ -14,7 +14,7 @@ El plugin añade proyectos al core: un proyecto agrupa tareas, notas, usuarios a
   - `XMLView/*.xml` añaden la columna y el filtro de proyecto a listados y fichas.
   - `Controller/*.php` añaden la pestaña de proyectos a `EditCliente`, la de stock a `EditProducto`, el filtro a `ListAsiento`, el autocompletado de proyectos a las fichas de documentos (trait `ProjectControllerSalesPurchases`) y el soporte a `NewServicioAT`, `DocumentStitcher` y `Randomizer`, y el bloque de proyectos del lateral de `WaClientChat` (WhatsAppClient).
   - `Model/Base/BusinessDocument.php` recalcula stock y totales al actualizar o borrar un documento; `Model/Stock.php` descuenta el stock de proyecto (ajuste `burnstock`); `Model/AttachedFileRelation.php` mantiene `numdocs`; `Model/FacturaProgramada.php` copia el proyecto a la factura generada.
-- `Mod/`: `SalesHeaderHTMLMod`, `PurchasesHeaderHTMLMod` y `AccountingHeaderHTMLMod` pintan el campo proyecto en el modal de detalles del documento (autocompletado con `Assets/JS/AutocompleteProject.js`) y lo guardan en `applyBefore()`.
+- `Mod/`: `SalesHeaderHTMLMod`, `PurchasesHeaderHTMLMod` y `AccountingHeaderHTMLMod` pintan el campo proyecto en el modal de detalles del documento (autocompletado con `Assets/JS/AutocompleteProject.js`) y lo guardan en `applyBefore()`. El de contabilidad lo pinta en la cabecera del asiento. Los tres permiten asignar el proyecto antes de guardar el documento y no pintan el campo si no existe ningún proyecto (salvo que el documento ya tenga uno): no habría nada que buscar.
 - `Cron.php`: trabajo mensual `project-stock-update`.
 - `Migration/RecalculateProjectAttachments.php`: rellena `numdocs` una sola vez.
 - `Data/Lang/ES/*.csv`: estados de proyecto y fases de tarea por defecto.
