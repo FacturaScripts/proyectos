@@ -31,6 +31,8 @@ La ficha del proyecto resume las compras, lo pendiente de facturar y las ventas.
 2. **Pendiente facturar**.
 3. **Total ventas**.
 
+Junto a ellos verás el **Beneficio** (total de ventas menos total de compras) y el **Margen**, que es ese beneficio en porcentaje sobre las ventas. En el listado de proyectos puedes ordenar por beneficio y mostrar la columna del margen.
+
 ## Ver también
 
 - [Cómo crear un proyecto](como-crear-un-proyecto.md)
