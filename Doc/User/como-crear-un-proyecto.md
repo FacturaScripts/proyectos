@@ -4,6 +4,8 @@ Un **proyecto** agrupa las tareas, las notas y los documentos de compra y de ven
 
 Entra en el menú **Proyectos → Proyectos** y pulsa **Nuevo**.
 
+También puedes crearlo desde el **Escritorio**, con el botón **Proyecto** del bloque **Crear**. En el bloque **Abrir** del Escritorio aparecen los últimos proyectos que has creado en los últimos 7 días.
+
 ![Listado de proyectos](../Assets/como-crear-un-proyecto/01-listado.png)
 
 1. Botón **Nuevo**. Arriba, las pestañas **Abierto**, **Privado** y **Cerrado** separan los proyectos según su estado y su privacidad.
