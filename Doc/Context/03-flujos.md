@@ -18,6 +18,15 @@
 - Las compras no incluyen presupuestos.
 - Termina con `$project->save()`.
 
+## Exportar los presupuestos del proyecto
+
+`EditProyecto::exportEstimationsAction()` (acciones `export-estimations-PDF` y `export-estimations-XLS` de la pestaña `ListPresupuestoCliente`, en `execAfterAction`) usa `ExportManager`: una página `addBusinessDocPage()` por presupuesto y tres `addTablePage()` de resumen (totales por presupuesto, impuestos y retenciones sumados con `Calculator::getSubtotals()`, y formas de pago con su IBAN). Así respeta PlantillasPDF si está activo (sugerencia 694). El control de acceso al proyecto lo hace `execPreviousAction()`.
+
+- Los botones son enlaces (`type=link`), no acciones: el PDF se abre en otra pestaña (`target=_blank`) y la descarga del Excel no envía el formulario, que dejaría el spinner activo al no recargar la página.
+- `ExportManager::addTablePage()` usa la etiqueta como clave de columna, así que las filas y la alineación se pasan por etiqueta.
+- El PDF del core cambia de página en cada tabla, pero el de PlantillasPDF sigue en la página del último presupuesto con su cabecera. Como `ExportManager` no expone el motor, `Closure::bind` le pone el título del proyecto, quita el modelo de cabecera y fuerza la página nueva.
+- Las retenciones se agrupan por porcentaje (el core las separa por código y porcentaje) y el IRPF va en positivo: el XLS del core antepone `'` a los textos que empiezan por `-`.
+
 ## Stock del proyecto
 
 `Lib/ProjectStockManager::rebuild()` borra y reconstruye `proyectos_stocks` a partir de las líneas de los documentos del proyecto y de sus documentos hijos sin proyecto (los creados al agrupar). Solo actúa si el ajuste `proyectos.stock` está activo.

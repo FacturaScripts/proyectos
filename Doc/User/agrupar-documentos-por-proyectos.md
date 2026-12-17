@@ -31,6 +31,17 @@ La ficha del proyecto resume las compras, lo pendiente de facturar y las ventas.
 2. **Pendiente facturar**.
 3. **Total ventas**.
 
+## 🖨️ Entregar todos los presupuestos al cliente
+
+En la pestaña **Presupuestos a clientes** del proyecto, los botones **Presupuestos en PDF** y **Presupuestos en Excel** generan un único documento con todos los presupuestos de venta del proyecto, sin agruparlos en un pedido:
+
+1. Cada presupuesto con sus datos, sus líneas y sus totales.
+2. Al final, un resumen con el total de cada presupuesto y la suma de todos.
+3. El desglose de bases imponibles, IVA, recargo de equivalencia e IRPF de todos los presupuestos.
+4. Las formas de pago usadas, con su cuenta bancaria.
+
+El PDF se abre en una pestaña nueva y el resumen (puntos 2 a 4) empieza en una página aparte.
+
 ## Ver también
 
 - [Cómo crear un proyecto](como-crear-un-proyecto.md)
