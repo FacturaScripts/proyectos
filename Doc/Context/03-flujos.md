@@ -9,6 +9,7 @@
 - Modelos permitidos: los ocho de compra y venta más `Asiento` (constante `MODELS`).
 - Desde el propio documento, el Mod de cabecera guarda `idproyecto` en `applyBefore()` y la extensión `BusinessDocument::saveUpdate()` recalcula (`52d0e13`).
 - Agrupar documentos de proyectos distintos deja `idproyecto = null` en el nuevo (`Extension/Controller/DocumentStitcher.php`, `aedaf4b`).
+- Duplicar un documento de compra o venta (`CopyModel`) copia su `idproyecto` al nuevo mediante los pipes `beforeSavePurchase` y `beforeSaveSales` (`Extension/Controller/CopyModel.php`, sugerencia 3234); los asientos duplicados no lo conservan.
 
 ## Totales
 

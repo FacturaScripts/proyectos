@@ -75,8 +75,13 @@ class PurchasesHeaderHTMLMod implements PurchasesModInterface
 
     private static function proyecto(PurchaseDocument $model): string
     {
-        $value = '';
+        // sin proyectos no hay nada que buscar, salvo que el documento ya tenga uno
         $project = new Proyecto();
+        if (empty($model->idproyecto) && $project->count() === 0) {
+            return '';
+        }
+
+        $value = '';
         if ($model->idproyecto && $project->load($model->idproyecto)) {
             $value = $project->idproyecto . ' | ' . $project->nombre;
         }

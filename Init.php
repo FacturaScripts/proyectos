@@ -78,6 +78,7 @@ final class Init extends InitClass
         ApiRoot::addCustomResource('vincularProyecto');
 
         $this->loadExtension(new Extension\Controller\Dashboard());
+        $this->loadExtension(new Extension\Controller\CopyModel());
         $this->loadExtension(new Extension\Controller\DocumentStitcher());
         $this->loadExtension(new Extension\Controller\EditAlbaranCliente());
         $this->loadExtension(new Extension\Controller\EditAlbaranProveedor());
@@ -136,6 +137,9 @@ final class Init extends InitClass
         new Proyecto();
         new UserProyecto();
         new FaseTarea();
+
+        // las tareas huérfanas impiden crear la clave ajena de la tabla tareas
+        $this->deleteOrphanTasks();
         new TareaProyecto();
         new NotaProyecto();
         new StockProyecto();
@@ -217,6 +221,20 @@ final class Init extends InitClass
 
         // without problems = Commit
         $db->commit();
+    }
+
+    /**
+     * Elimina las tareas cuyo proyecto ya no existe. Solo puede haberlas si la tabla tareas se quedó sin su
+     * clave ajena (ON DELETE CASCADE) y, mientras existan, la base de datos rechaza volver a crearla.
+     */
+    private function deleteOrphanTasks(): void
+    {
+        $db = new DataBase();
+        if (false === $db->tableExists('tareas') || false === $db->tableExists('proyectos')) {
+            return;
+        }
+
+        $db->exec('DELETE FROM tareas WHERE idproyecto NOT IN (SELECT idproyecto FROM proyectos);');
     }
 
     /**
