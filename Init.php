@@ -77,6 +77,7 @@ final class Init extends InitClass
         Kernel::addRoute('/api/3/vincularProyecto', 'ApiVincularProyecto', -1);
         ApiRoot::addCustomResource('vincularProyecto');
 
+        $this->loadExtension(new Extension\Controller\Dashboard());
         $this->loadExtension(new Extension\Controller\CopyModel());
         $this->loadExtension(new Extension\Controller\DocumentStitcher());
         $this->loadExtension(new Extension\Controller\EditAlbaranCliente());
