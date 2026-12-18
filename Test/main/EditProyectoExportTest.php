@@ -8,11 +8,13 @@ namespace FacturaScripts\Test\Plugins;
 use FacturaScripts\Core\Lib\Calculator;
 use FacturaScripts\Core\Lib\ControllerPermissions;
 use FacturaScripts\Core\Response;
+use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Controller\EditProyecto;
 use FacturaScripts\Dinamic\Model\Cliente;
 use FacturaScripts\Dinamic\Model\PresupuestoCliente;
 use FacturaScripts\Dinamic\Model\Proyecto;
 use FacturaScripts\Dinamic\Model\User;
+use FacturaScripts\Dinamic\Model\WorkEvent;
 use FacturaScripts\Test\Traits\DefaultSettingsTrait;
 use FacturaScripts\Test\Traits\LogErrorsTrait;
 use PHPUnit\Framework\TestCase;
@@ -28,6 +30,13 @@ final class EditProyectoExportTest extends TestCase
     public static function setUpBeforeClass(): void
     {
         self::setDefaultSettings();
+
+        // la tabla work_events debe existir antes de guardar presupuestos: la cola de trabajos
+        // guarda eventos dentro de una transacción y ahí no se pueden crear tablas
+        new WorkEvent();
+
+        // el motor PDF guarda la caché de fuentes en MyFiles/Cache, que el entorno de tests no crea
+        Tools::folderCheckOrCreate(Tools::folder('MyFiles', 'Cache'));
     }
 
     public function testBotonesSonEnlaces(): void
@@ -135,7 +144,8 @@ final class EditProyectoExportTest extends TestCase
         $this->assertTrue($line->save());
         $lines = $estimation->getLines();
         $this->assertTrue(Calculator::calculate($estimation, $lines, true));
-        array_splice($this->models, count($this->models) - 1, 0, [$estimation]);
+        // tearDown borra en orden inverso: el presupuesto antes que su cliente, que no se puede borrar con él
+        $this->models[] = $estimation;
         return $estimation;
     }
 
