@@ -72,6 +72,9 @@ class ProjectTotalManager
             $project->totalpendientefacturar = 0;
         }
 
+        $project->beneficio = round($project->totalventas - $project->totalcompras, 2);
+        $project->margen = empty($project->totalventas) ? 0.0 : round($project->beneficio * 100 / $project->totalventas, 2);
+
         $project->save();
     }
 

@@ -20,6 +20,10 @@ Abre el proyecto y entra en el grupo **Compras** o **Ventas** de la izquierda; e
 ## 🧾 Asignar el proyecto desde el documento
 
 También puedes hacerlo al revés: abre el documento, pulsa **Detalle** en su cabecera, elige el **Proyecto** en el campo correspondiente y guarda. Con el botón de la ✕ de ese campo lo quitas.
+Al **duplicar** un documento de compra o venta, la copia queda vinculada al mismo proyecto que el original.
+
+En los asientos el campo **Proyecto** está en la propia cabecera. Puedes elegirlo también antes de guardar el documento o el asiento.
+> El campo **Proyecto** solo aparece cuando hay al menos un proyecto creado.
 
 ## 💶 Totales del proyecto
 
@@ -30,6 +34,8 @@ La ficha del proyecto resume las compras, lo pendiente de facturar y las ventas.
 1. **Total compras**.
 2. **Pendiente facturar**.
 3. **Total ventas**.
+
+Junto a ellos verás el **Beneficio** (total de ventas menos total de compras) y el **Margen**, que es ese beneficio en porcentaje sobre las ventas. En el listado de proyectos puedes ordenar por beneficio y mostrar la columna del margen.
 
 ## 🖨️ Entregar todos los presupuestos al cliente
 

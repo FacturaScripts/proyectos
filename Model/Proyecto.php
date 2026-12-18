@@ -79,6 +79,12 @@ class Proyecto extends ModelClass
     /** @var bool Indica si el proyecto es privado y solo lo pueden ver los usuarios asignados. */
     public $privado;
 
+    /** @var float Beneficio del proyecto: total de ventas menos total de compras. */
+    public $beneficio;
+
+    /** @var float Porcentaje de beneficio sobre el total de ventas. */
+    public $margen;
+
     /** @var float Total de compras asociadas al proyecto. */
     public $totalcompras;
 
@@ -96,6 +102,8 @@ class Proyecto extends ModelClass
         $this->idempresa = Tools::settings('default', 'idempresa', 1);
         $this->numdocs = 0;
         $this->privado = false;
+        $this->beneficio = 0.0;
+        $this->margen = 0.0;
         $this->totalcompras = 0.0;
         $this->totalpendientefacturar = 0.0;
         $this->totalventas = 0.0;

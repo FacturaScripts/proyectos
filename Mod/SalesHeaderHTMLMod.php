@@ -73,8 +73,13 @@ class SalesHeaderHTMLMod implements SalesModInterface
 
     private static function proyecto(SalesDocument $model): string
     {
-        $value = '';
+        // sin proyectos no hay nada que buscar, salvo que el documento ya tenga uno
         $project = new Proyecto();
+        if (empty($model->idproyecto) && $project->count() === 0) {
+            return '';
+        }
+
+        $value = '';
         if ($model->idproyecto && $project->load($model->idproyecto)) {
             $value = $project->idproyecto . ' | ' . $project->nombre;
         }

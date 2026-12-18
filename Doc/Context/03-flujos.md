@@ -9,6 +9,7 @@
 - Modelos permitidos: los ocho de compra y venta más `Asiento` (constante `MODELS`).
 - Desde el propio documento, el Mod de cabecera guarda `idproyecto` en `applyBefore()` y la extensión `BusinessDocument::saveUpdate()` recalcula (`52d0e13`).
 - Agrupar documentos de proyectos distintos deja `idproyecto = null` en el nuevo (`Extension/Controller/DocumentStitcher.php`, `aedaf4b`).
+- Duplicar un documento de compra o venta (`CopyModel`) copia su `idproyecto` al nuevo mediante los pipes `beforeSavePurchase` y `beforeSaveSales` (`Extension/Controller/CopyModel.php`, sugerencia 3234); los asientos duplicados no lo conservan.
 
 ## Totales
 
@@ -16,6 +17,7 @@
 
 - Un documento con hijos solo cuenta lo que no han consumido los hijos **del mismo proyecto**: `max(0, total_padre - total_hijos)`. Así no se cuenta dos veces un albarán ya facturado (`5af9fc1`, `8cabc54`, `676759c`). Ver [Decisiones/0002](Decisiones/0002-totales-restando-hijos.md).
 - Las compras no incluyen presupuestos.
+- `beneficio = totalventas - totalcompras` y `margen` es su porcentaje sobre `totalventas` (0 sin ventas), redondeados a 2 decimales (sugerencia 3359). Usa los mismos totales, con impuestos e incluyendo presupuestos y pedidos.
 - Termina con `$project->save()`.
 
 ## Exportar los presupuestos del proyecto

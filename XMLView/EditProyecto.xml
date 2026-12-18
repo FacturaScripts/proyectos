@@ -56,6 +56,12 @@
             <column name="total-sales" order="120">
                 <widget type="money" fieldname="totalventas" readonly="true"/>
             </column>
+            <column name="profits" order="130">
+                <widget type="money" fieldname="beneficio" readonly="true"/>
+            </column>
+            <column name="margin" order="140">
+                <widget type="percentage" fieldname="margen" readonly="true"/>
+            </column>
         </group>
     </columns>
 </view>

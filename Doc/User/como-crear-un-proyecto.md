@@ -4,6 +4,8 @@ Un **proyecto** agrupa las tareas, las notas y los documentos de compra y de ven
 
 Entra en el menú **Proyectos → Proyectos** y pulsa **Nuevo**.
 
+También puedes crearlo desde el **Escritorio**, con el botón **Proyecto** del bloque **Crear**. En el bloque **Abrir** del Escritorio aparecen los últimos proyectos que has creado en los últimos 7 días.
+
 ![Listado de proyectos](../Assets/como-crear-un-proyecto/01-listado.png)
 
 1. Botón **Nuevo**. Arriba, las pestañas **Abierto**, **Privado** y **Cerrado** separan los proyectos según su estado y su privacidad.
@@ -30,7 +32,7 @@ Cuando el proyecto ya existe aparecen sus pestañas:
 1. **Tareas**: el trabajo del proyecto, con su fase. Mira [Gestión de tareas de proyectos](gestion-de-tareas-de-proyectos.md).
 2. **Notas**: apuntes del proyecto. Mira [Notas y usuarios de un proyecto](notas-y-usuarios-del-proyecto.md).
 
-También están **Asientos**, **Archivos**, **Usuarios** (solo en proyectos privados) y los grupos **Compras** y **Ventas**, con los documentos vinculados: mira [Agrupar documentos por proyectos](agrupar-documentos-por-proyectos.md).
+También están **Archivos**, **Usuarios** (solo en proyectos privados) y los grupos **Compras**, **Ventas** y **Contabilidad** (con los **Asientos**), con los documentos vinculados: mira [Agrupar documentos por proyectos](agrupar-documentos-por-proyectos.md). Con el plugin Servicios activo, los **Servicios** del proyecto están dentro del grupo **Ventas**.
 
 > ⚠️ Si el estado del proyecto no es editable (por ejemplo Completado o Rechazado), el formulario queda bloqueado salvo el propio campo **Estado**.
 

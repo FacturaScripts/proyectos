@@ -211,7 +211,6 @@ class EditProyecto extends EditController
         $this->createViewsTasks();
         $this->createViewsNotes();
         $this->createViewsStock();
-        $this->createViewsServices();
 
         // Purchases (supplier) views - add only if user has permissions (mirror EditProveedor)
         if ($this->user->can('EditPresupuestoProveedor')) {
@@ -243,6 +242,8 @@ class EditProyecto extends EditController
             $this->createReceiptView('ListReciboCliente', 'ReciboCliente')
                 ->setSettings('group', 'sales');
         }
+        // los servicios (plugin Servicios) van al final del grupo de ventas
+        $this->createViewsServices();
 
         $this->createViewsAccountEntries();
         $this->createViewDocFiles();
@@ -269,7 +270,8 @@ class EditProyecto extends EditController
             ->addFilterCheckbox('editable')
             ->addFilterSelect('operacion', 'operation', 'operacion', $operaciones)
             ->setSettings('btnDelete', false)
-            ->setSettings('btnNew', false);
+            ->setSettings('btnNew', false)
+            ->setSettings('group', 'accounting');
 
         // añadimos botón para enlazar asientos
         if ($this->permissions->allowUpdate) {
@@ -496,8 +498,9 @@ class EditProyecto extends EditController
             ];
         }
 
-        // desactivamos el botón de eliminar
+        // desactivamos el botón de eliminar y la agrupamos con las ventas
         $this->setSettings($viewName, 'btnDelete', false);
+        $this->setSettings($viewName, 'group', 'sales');
     }
 
     protected function createViewsStock(string $viewName = 'ListStockProyecto'): void

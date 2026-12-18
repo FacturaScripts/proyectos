@@ -12,6 +12,7 @@ use FacturaScripts\Core\Model\FacturaCliente;
 use FacturaScripts\Dinamic\Model\DocTransformation;
 use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Lib\BusinessDocumentGenerator;
+use FacturaScripts\Dinamic\Lib\ProjectTotalManager;
 use FacturaScripts\Dinamic\Model\AlbaranProveedor;
 use FacturaScripts\Dinamic\Model\Cliente;
 use FacturaScripts\Dinamic\Model\FacturaProveedor;
@@ -260,6 +261,22 @@ final class ProjectTotalManagerTest extends TestCase
 
         // validamos proyecto
         $this->checkProject($project, 544.5, 726, 0);
+        $this->assertEquals(181.5, $project->beneficio);
+        $this->assertEquals(25.0, $project->margen);
+
+        $this->cleanupCreatedEntities();
+    }
+
+    public function testProfitsWithoutSales(): void
+    {
+        $project = new Proyecto();
+        $this->assertTrue($project->save(), 'No se pudo guardar el proyecto');
+        $this->trackProject($project);
+
+        ProjectTotalManager::recalculate($project->id());
+        $project->reload();
+        $this->assertEquals(0.0, $project->beneficio);
+        $this->assertEquals(0.0, $project->margen);
 
         $this->cleanupCreatedEntities();
     }
@@ -271,6 +288,9 @@ final class ProjectTotalManagerTest extends TestCase
             $this->assertEquals($totalCompras, $project->totalcompras, 'Total compras no coincide ' . $totalCompras . ' - ' . $project->totalcompras);
             $this->assertEquals($totalVentas, $project->totalventas, 'Total ventas no coincide ' . $totalVentas . ' - ' . $project->totalventas);
             $this->assertEquals($totalPendiente, $project->totalpendientefacturar, 'Total pendiente no coincide ' . $totalPendiente . ' - ' . $project->totalpendientefacturar);
+            $beneficio = round($totalVentas - $totalCompras, 2);
+            $this->assertEquals($beneficio, $project->beneficio, 'Beneficio no coincide');
+            $this->assertEquals(empty($totalVentas) ? 0.0 : round($beneficio * 100 / $totalVentas, 2), $project->margen, 'Margen no coincide');
         } catch (Throwable $error) {
             $this->cleanupCreatedEntities();
             throw $error;

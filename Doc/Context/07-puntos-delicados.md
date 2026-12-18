@@ -10,3 +10,4 @@
 - **Fases.** `FaseTarea::save()` quita el `tipo` a las demás fases: un tipo solo puede estar en una.
 - **Versión.** La de `facturascripts.ini` la suben los revisores.
 - **Traducciones.** Solo se conserva `es_ES` (`56a8249`).
+- **Tareas huérfanas.** Si la tabla `tareas` se queda sin su clave ajena a `proyectos` (copias o importaciones sin restricciones), al borrar proyectos quedan tareas sin proyecto y el core ya no puede volver a crear la clave: toda página que cargue `TareaProyecto` falla con `Cannot add or update a child row`. `Init::deleteOrphanTasks()` las borra en `update()` antes de comprobar la tabla, igual que haría el `ON DELETE CASCADE`.
