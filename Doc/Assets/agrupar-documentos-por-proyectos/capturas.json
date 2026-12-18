@@ -1,0 +1,100 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "scale": 1
+  },
+  "hide": [
+    "a[href*=\"WaClient\"]",
+    "[onclick*=\"WaClient\"]",
+    ".alert-success",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/agrupar-documentos-por-proyectos",
+  "captures": [
+    {
+      "name": "01-presupuestos",
+      "url": "EditProyecto?code=1&activetab=ListPresupuestoCliente",
+      "steps": [
+        {
+          "wait": 800
+        },
+        {
+          "eval": "document.querySelectorAll(\".select2-selection__rendered, option\").forEach(e=>{if(e.textContent.trim()===\"FS\"){e.textContent=\"Mi Empresa\";}}); document.querySelectorAll(\"h1, .h1, h2\").forEach(e=>{e.innerHTML=e.innerHTML.replace(\"Tablero de FS\",\"Tablero\");});"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#ListPresupuestoCliente a[href*=\"export-estimations-PDF\"]",
+          "label": "1"
+        },
+        {
+          "target": "#ListPresupuestoCliente a[href*=\"export-estimations-XLS\"]",
+          "label": "2"
+        },
+        {
+          "target": "#ListPresupuestoCliente button[title=\"Vincular...\"]",
+          "label": "3"
+        },
+        {
+          "target": "#ListPresupuestoCliente a.btn-success",
+          "label": "4"
+        },
+        {
+          "target": "#ListPresupuestoCliente button[title=\"Desvincular...\"]",
+          "label": "5"
+        }
+      ],
+      "clip": [
+        "#ListPresupuestoCliente table",
+        "nav.navbar"
+      ],
+      "margin": 16
+    },
+    {
+      "name": "03-totales",
+      "url": "EditProyecto?code=1",
+      "steps": [
+        {
+          "wait": 800
+        },
+        {
+          "eval": "document.querySelectorAll(\".select2-selection__rendered, option\").forEach(e=>{if(e.textContent.trim()===\"FS\"){e.textContent=\"Mi Empresa\";}}); document.querySelectorAll(\"h1, .h1, h2\").forEach(e=>{e.innerHTML=e.innerHTML.replace(\"Tablero de FS\",\"Tablero\");});"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "text=Total compras",
+          "label": "1"
+        },
+        {
+          "target": "text=Pendiente facturar",
+          "label": "2"
+        },
+        {
+          "target": "text=Total ventas",
+          "label": "3"
+        },
+        {
+          "target": "text=Beneficios",
+          "label": "4"
+        },
+        {
+          "target": "text=Margen",
+          "label": "5"
+        }
+      ],
+      "clip": [
+        "#EditProyecto form"
+      ],
+      "margin": 16
+    }
+  ],
+  "redact": {
+    "keep": [
+      "Proyecto 1"
+    ]
+  }
+}

@@ -10,16 +10,20 @@
             "idpublication": 2651,
             "assets": {
                 "Assets/como-crear-un-proyecto/01-listado.png": {
-                    "url": "/MyFiles/2026/12/9517_forja_zgbzblvjay_01_listado.png?myft=0b2c997754ba0eae81fa4552f06bc920e422866c188c09fc029553af08b37805",
-                    "sha256": "bdaace5b393ad91a66d2c3d38c1d98f669942c5f537170d2c6366e25f7fc5d80"
+                    "url": "/MyFiles/2026/12/9832_forja_8xjnw9pg5y_01_listado.png?myft=89fbb394cbb95b8d1a0047a202740fb50e82c5b925cf17dc660c8fc76658d5ef",
+                    "sha256": "8053cb382a914c9299083355146e0de355c10a84a5e21bc8cfc7b1079553a1a3"
+                },
+                "Assets/como-crear-un-proyecto/04-escritorio.png": {
+                    "url": "/MyFiles/2026/12/9833_forja_psaxvuskuy_04_escritorio.png?myft=cd7d54d707c60605d00795e1d45d467da832f0876c918afadc4b027c1501ed5b",
+                    "sha256": "9b69f48538c8e3f7f4d53af9ed5d6632efb7de73373528a901d77b9ae062e1ff"
                 },
                 "Assets/como-crear-un-proyecto/02-formulario.png": {
-                    "url": "/MyFiles/2026/12/9518_forja_22q5b7tv93_02_formulario.png?myft=cc6d9e8ec08909285211e40c58a10ac98be3fb425447581f119ad9597fb18a4a",
-                    "sha256": "16d0edc013c7fa631ff0c8fd945ee789c1131c54f03d6348e7a37708704fdd5c"
+                    "url": "/MyFiles/2026/12/9834_forja_qrncbu5jw1_02_formulario.png?myft=a2299662b594dc5ac02b67e4d94535d0a12bc26e78848ada1de45bfd38b98af1",
+                    "sha256": "b5f796e217c78b8a9df2b8a4cf7403adbd094de99e5eea66b5ce61402473db14"
                 },
                 "Assets/como-crear-un-proyecto/03-pestanas.png": {
-                    "url": "/MyFiles/2026/12/9519_forja_hxnf5qiv2n_03_pestanas.png?myft=aebbf75d6ac3e1e887917dbdba91aaa355e57d00ff91bee0d594cc699defc989",
-                    "sha256": "9711cf3f423359d14019056df3a48f8758910100c16d9bf30472dc5667818900"
+                    "url": "/MyFiles/2026/12/9835_forja_awybyxalez_03_pestanas.png?myft=fe95dedcd0b86471f8e1ce4e77d624f72dd15e0bea33e08a5d34567ddce6f59e",
+                    "sha256": "4ef720489daa935c894f132fadd8f37131e811b0a3c2ee2e6bc7a2a98722fc17"
                 }
             }
         },
@@ -124,16 +128,16 @@
             "idpublication": 1195,
             "assets": {
                 "Assets/agrupar-documentos-por-proyectos/01-presupuestos.png": {
-                    "url": "/MyFiles/2026/12/9529_forja_9to9lu4y3n_01_presupuestos.png?myft=1051e76e854fcacc69fbb6cdaf2648d159e257c1c2444deac469bd1d73686ef0",
-                    "sha256": "3970898cb7abd156c09c0647a6a5b471063f258e8097e38d0018b50a10591393"
+                    "url": "/MyFiles/2026/12/9836_forja_qaj7dyu4z4_01_presupuestos.png?myft=0f4f69cfc01eec1c5a37e8becb48b0b0a914afa163adaabcc3f907b1f900f87c",
+                    "sha256": "c926f6bc079620d39f9345257fbe6ad81105c7d7ec66d814d8529fbbb4ac8fed"
                 },
                 "Assets/agrupar-documentos-por-proyectos/02-vincular.png": {
                     "url": "/MyFiles/2026/12/9530_forja_sv6y2liepp_02_vincular.png?myft=48c43259ea34fdff15e6ff228b6b09b5ec7cbece5af72f640b9120f9081c3931",
                     "sha256": "400a908ca963a0363f71b7115a73b6b8d6e38ea24f0a97689ec48ae7e623b946"
                 },
                 "Assets/agrupar-documentos-por-proyectos/03-totales.png": {
-                    "url": "/MyFiles/2026/12/9531_forja_6iy85jvbvr_03_totales.png?myft=210b6e5823ebc652aa800b012db00998553728965fd0e9fb7cf3870184ca1526",
-                    "sha256": "de8813baa1f3646a84dba548b527eb0b0de21ec145d5fbe7b43b6869c631c4ea"
+                    "url": "/MyFiles/2026/12/9837_forja_om2pg0gpmh_03_totales.png?myft=6639554618a97bebc267dec103be09c542402f0c3a1812783f2f72d7d04b7e37",
+                    "sha256": "d7be0759fbf9eda95c9628cd063827cc56eace33f62c108cb64a0bd8253fe10d"
                 }
             }
         },

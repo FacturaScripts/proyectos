@@ -1,0 +1,133 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "scale": 1
+  },
+  "hide": [
+    "a[href*=\"WaClient\"]",
+    "[onclick*=\"WaClient\"]",
+    ".alert-success",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/como-crear-un-proyecto",
+  "captures": [
+    {
+      "name": "01-listado",
+      "url": "ListProyecto",
+      "steps": [
+        {
+          "wait": 800
+        },
+        {
+          "eval": "document.querySelectorAll(\".select2-selection__rendered, option\").forEach(e=>{if(e.textContent.trim()===\"FS\"){e.textContent=\"Mi Empresa\";}}); document.querySelectorAll(\"h1, .h1, h2\").forEach(e=>{e.innerHTML=e.innerHTML.replace(\"Tablero de FS\",\"Tablero\");});"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#ListProyecto a.btn-success",
+          "label": "1"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "#ListProyecto table"
+      ],
+      "margin": 16
+    },
+    {
+      "name": "02-formulario",
+      "url": "EditProyecto?code=1",
+      "steps": [
+        {
+          "wait": 800
+        },
+        {
+          "eval": "document.querySelectorAll(\".select2-selection__rendered, option\").forEach(e=>{if(e.textContent.trim()===\"FS\"){e.textContent=\"Mi Empresa\";}}); document.querySelectorAll(\"h1, .h1, h2\").forEach(e=>{e.innerHTML=e.innerHTML.replace(\"Tablero de FS\",\"Tablero\");});"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "textarea[name=\"descripcion\"]",
+          "label": "1"
+        },
+        {
+          "target": "input[name=\"nombre\"]",
+          "label": "2"
+        },
+        {
+          "target": "input[name=\"fechainicio\"]",
+          "label": "3"
+        },
+        {
+          "target": "select[name=\"idestado\"] + .select2-container",
+          "label": "4"
+        },
+        {
+          "target": "select[name=\"nick\"] + .select2-container",
+          "label": "5"
+        },
+        {
+          "target": "input[name=\"privado\"]",
+          "label": "6"
+        }
+      ],
+      "clip": [
+        "#EditProyecto form"
+      ],
+      "margin": 16
+    },
+    {
+      "name": "03-pestanas",
+      "url": "EditProyecto?code=1",
+      "steps": [
+        {
+          "wait": 800
+        },
+        {
+          "eval": "document.querySelectorAll(\".select2-selection__rendered, option\").forEach(e=>{if(e.textContent.trim()===\"FS\"){e.textContent=\"Mi Empresa\";}}); document.querySelectorAll(\"h1, .h1, h2\").forEach(e=>{e.innerHTML=e.innerHTML.replace(\"Tablero de FS\",\"Tablero\");});"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "a[href=\"#ListTareaProyecto\"]",
+          "label": "1"
+        },
+        {
+          "target": "a[href=\"#ListNotaProyecto\"]",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "name": "04-escritorio",
+      "url": "Dashboard",
+      "steps": [
+        {
+          "wait": 800
+        },
+        {
+          "eval": "document.querySelectorAll(\".select2-selection__rendered, option\").forEach(e=>{if(e.textContent.trim()===\"FS\"){e.textContent=\"Mi Empresa\";}}); document.querySelectorAll(\"h1, .h1, h2\").forEach(e=>{e.innerHTML=e.innerHTML.replace(\"Tablero de FS\",\"Tablero\");});"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "a[href=\"EditProyecto\"]",
+          "label": "1"
+        }
+      ],
+      "clip": [
+        "a[href=\"EditProyecto\"]",
+        "nav.navbar"
+      ],
+      "margin": 24
+    }
+  ],
+  "redact": {
+    "keep": [
+      "Proyecto 1"
+    ]
+  }
+}
