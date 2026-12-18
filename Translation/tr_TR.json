@@ -4,6 +4,8 @@
     "completed-tasks": "Tamamlananlar",
     "completion-date": "Tamamlanma tarihi",
     "created-tasks": "Oluşturulanlar",
+    "estimations-pdf": "Presupuestos en PDF",
+    "estimations-xls": "Presupuestos en Excel",
     "generated-projects": "%quantity% üretilen proje",
     "import-tasks-from-another-project": "Başka bir projeden görevleri içe aktar",
     "kanban": "Kanban",

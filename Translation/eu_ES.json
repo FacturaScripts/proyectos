@@ -4,6 +4,8 @@
     "completed-tasks": "Osatutakoak",
     "completion-date": "Osatze-data",
     "created-tasks": "Sortutakoak",
+    "estimations-pdf": "Presupuestos en PDF",
+    "estimations-xls": "Presupuestos en Excel",
     "generated-projects": "%quantity% proiektu sortuta",
     "import-tasks-from-another-project": "Zereginak beste proiektu batetik inportatu",
     "kanban": "Kanban",

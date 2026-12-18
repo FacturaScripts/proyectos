@@ -4,6 +4,8 @@
     "completed-tasks": "Voltooid",
     "completion-date": "Voltooiingsdatum",
     "created-tasks": "Aangemaakt",
+    "estimations-pdf": "Presupuestos en PDF",
+    "estimations-xls": "Presupuestos en Excel",
     "generated-projects": "%quantity% projecten gegenereerd",
     "import-tasks-from-another-project": "Taken uit een ander project importeren",
     "kanban": "Kanban",

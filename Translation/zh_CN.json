@@ -4,6 +4,8 @@
     "completed-tasks": "已完成",
     "completion-date": "完成日期",
     "created-tasks": "已创建",
+    "estimations-pdf": "Presupuestos en PDF",
+    "estimations-xls": "Presupuestos en Excel",
     "generated-projects": "已生成 %quantity% 个项目",
     "import-tasks-from-another-project": "从其他项目导入任务",
     "kanban": "看板",

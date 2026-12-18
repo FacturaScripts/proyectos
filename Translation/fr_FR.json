@@ -4,6 +4,8 @@
     "completed-tasks": "Terminées",
     "completion-date": "Date d’achèvement",
     "created-tasks": "Créées",
+    "estimations-pdf": "Presupuestos en PDF",
+    "estimations-xls": "Presupuestos en Excel",
     "generated-projects": "%quantity% proyectos generados",
     "import-tasks-from-another-project": "Importer des tâches d'un autre projet",
     "kanban": "Kanban",
