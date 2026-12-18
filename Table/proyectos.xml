@@ -7,6 +7,11 @@
 -->
 <table>
     <column>
+        <name>beneficio</name>
+        <type>double precision</type>
+        <default>0</default>
+    </column>
+    <column>
         <name>codcliente</name>
         <type>character varying(10)</type>
     </column>
@@ -45,6 +50,11 @@
         <name>idproyecto</name>
         <type>serial</type>
         <null>NO</null>
+    </column>
+    <column>
+        <name>margen</name>
+        <type>double precision</type>
+        <default>0</default>
     </column>
     <column>
         <name>nick</name>

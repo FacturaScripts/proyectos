@@ -43,6 +43,12 @@
         <column name="total-sales" display="right" order="210">
             <widget type="money" fieldname="totalventas"/>
         </column>
+        <column name="profits" display="right" order="212">
+            <widget type="money" fieldname="beneficio"/>
+        </column>
+        <column name="margin" display="none" order="213">
+            <widget type="percentage" fieldname="margen"/>
+        </column>
         <column name="number-attachments" display="none" order="215">
             <widget type="number" fieldname="numdocs" decimal="0"/>
         </column>

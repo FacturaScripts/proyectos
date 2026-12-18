@@ -17,7 +17,7 @@ Más la columna `idproyecto` añadida a otras tablas (ver [01-arquitectura.md](0
 Campos con significado no evidente:
 
 - `Proyecto.editable`: no se edita a mano; se copia siempre del estado (`test()` y `onChange('idestado')`). Con un estado no editable, las columnas de proyecto de los documentos quedan en solo lectura.
-- `Proyecto.totalcompras`, `totalventas`, `totalpendientefacturar`, `numdocs`: los calcula `Lib/`; no se rellenan desde formularios.
+- `Proyecto.totalcompras`, `totalventas`, `totalpendientefacturar`, `beneficio`, `margen`, `numdocs`: los calcula `Lib/`; no se rellenan desde formularios.
 - `FaseTarea.tipo`: 0 completada, 1 cancelada, 2 en proceso (constantes `TareaProyecto::TYPE_*`); `null` si la fase no tiene tipo. Solo una fase puede tener cada tipo (`resetPhaseType()`).
 - `FaseTarea.idestado`: estado al que pasa el proyecto cuando una tarea entra en esa fase.
 - `NotaProyecto.idtarea`: si está vacío, la nota es del proyecto.
