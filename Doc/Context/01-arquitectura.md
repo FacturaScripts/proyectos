@@ -4,7 +4,7 @@ El plugin añade proyectos al core: un proyecto agrupa tareas, notas, usuarios a
 
 ## Cómo es hoy
 
-- Versión 5.32, `min_version` 2026.85. `compatible = 'FacturasProgramadas,WhatsAppClient'`. No declara `require`: Servicios, FacturasProgramadas y WhatsAppClient son opcionales y se detectan con `Plugins::isEnabled()` o `class_exists()`.
+- Versión 5.4, `min_version` 2026.85. `compatible = 'FacturasProgramadas,WhatsAppClient'`. No declara `require`: Servicios, FacturasProgramadas y WhatsAppClient son opcionales y se detectan con `Plugins::isEnabled()` o `class_exists()`.
 - `Init.php`: registra la ruta `/api/3/vincularProyecto`, carga todas las extensiones, registra los tres Mod de cabecera (ventas, compras, contabilidad), carga las extensiones de Randomizer y de WhatsAppClient si están activos y, en `update()`, inicializa tablas, migración, ajustes, rol y notificaciones de correo.
 - `Model/`: `Proyecto`, `TareaProyecto`, `NotaProyecto`, `UserProyecto`, `StockProyecto`, `EstadoProyecto`, `FaseTarea` y `Join/TareaProyecto` (tareas unidas con proyectos y estados para los listados).
 - `Controller/`: `ListProyecto`, `EditProyecto` (la ficha, 1000 líneas, con las pestañas de documentos repartidas en los grupos `purchases`, `sales` —que incluye los servicios— y `accounting` para los asientos), `ListTareaProyecto`, `EditTareaProyecto`, `EditNotaProyecto`, `KanbanProyectos`, `AdminProyectos` (ajustes, estados y fases), `ApiVincularProyecto`, `Informes/ReportProyecto` e `Informes/ReportTareaProyecto`.
