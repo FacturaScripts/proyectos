@@ -30,6 +30,7 @@ use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Template\InitClass;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
+use FacturaScripts\Dinamic\Lib\FirmaFuentes;
 use FacturaScripts\Dinamic\Model\AlbaranCliente;
 use FacturaScripts\Dinamic\Model\AlbaranProveedor;
 use FacturaScripts\Dinamic\Model\Asiento;
@@ -112,6 +113,13 @@ final class Init extends InitClass
 
         if (Plugins::isEnabled('Randomizer')) {
             $this->loadExtension(new Extension\Controller\Randomizer());
+        }
+
+        // datos, pestaña Firma y plantillas de ejemplo para FirmarDocumentos 2.0 o superior
+        if (Plugins::isEnabled('FirmarDocumentos') && class_exists('FacturaScripts\\Plugins\\FirmarDocumentos\\Lib\\FirmaFuenteBase')) {
+            FirmaFuentes::addSource(new Lib\FirmaProyectos());
+            $this->loadExtension(new Extension\Controller\EditProyecto());
+            $this->loadExtension(new Extension\Model\Proyecto());
         }
 
         // bloque de proyectos de los clientes en la pantalla de la conversación de WhatsApp

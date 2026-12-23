@@ -42,6 +42,16 @@ También están **Archivos**, **Usuarios** (solo en proyectos privados) y los gr
 
 > ⚠️ Si el estado del proyecto no es editable (por ejemplo Completado o Rechazado), el formulario queda bloqueado salvo el propio campo **Estado**.
 
+## ✍️ Firmar el acta de entrega
+
+Con el plugin **FirmarDocumentos** (versión 2.0 o superior), la ficha del proyecto tiene la pestaña **Firma**, desde la que envías plantillas legales a su cliente.
+
+1. En **Informes → Firmas → Plantillas**, pulsa **Ejemplos**. Se crea, entre otras, **Acta de entrega de un proyecto**.
+2. Completa las partes marcadas con **[COMPLETAR**, revisa el texto con tu asesor y activa la plantilla.
+3. Abre el proyecto, entra en **Firma**, pulsa **Enviar una plantilla** y elige el acta. El proyecto debe tener un cliente.
+
+Cuando el cliente firme, marca la fecha de entrega y pulsa **Aplicar los marcados** para guardarla como fecha de fin del proyecto. Si el proyecto está cerrado, no se modifica.
+
 ## Ver también
 
 - [Estados de proyectos](estados-de-proyectos.md)
