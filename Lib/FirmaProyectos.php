@@ -20,7 +20,6 @@
 namespace FacturaScripts\Plugins\Proyectos\Lib;
 
 use FacturaScripts\Core\Tools;
-use FacturaScripts\Dinamic\Model\Cliente;
 use FacturaScripts\Dinamic\Model\Empresa;
 use FacturaScripts\Dinamic\Model\FirmaSolicitud;
 use FacturaScripts\Plugins\FirmarDocumentos\Lib\FirmaFuenteBase;
@@ -46,13 +45,13 @@ class FirmaProyectos extends FirmaFuenteBase
      * Guarda en el proyecto los datos elegidos.
      *
      * @param array $values Clave => valor.
-     * @param Cliente $customer Cliente.
+     * @param object $titular Titular.
      * @param ?object $record Proyecto desde el que se envió la plantilla.
      * @param FirmaSolicitud $solicitud Solicitud firmada.
      *
      * @return bool
      */
-    public function apply(array $values, Cliente $customer, ?object $record, FirmaSolicitud $solicitud): bool
+    public function apply(array $values, object $titular, ?object $record, FirmaSolicitud $solicitud): bool
     {
         // un proyecto cerrado no se puede modificar
         if (null === $record || $record->modelClassName() !== 'Proyecto' || false === $record->editable) {
@@ -89,8 +88,8 @@ class FirmaProyectos extends FirmaFuenteBase
                 'name' => 'Acta de entrega de un proyecto (ejemplo)',
                 'text' => (string)file_get_contents(self::FOLDER . 'acta-entrega.md'),
                 'fields' => [
-                    ['razon_social', 'Nombre o razón social', 'text', 'cliente_razonsocial', true],
-                    ['identificador_fiscal', 'Identificador fiscal', 'nif', 'cliente_cifnif', true],
+                    ['razon_social', 'Nombre o razón social', 'text', 'titular_razonsocial', true],
+                    ['identificador_fiscal', 'Identificador fiscal', 'nif', 'titular_cifnif', true],
                     ['fecha_entrega', 'Fecha de entrega', 'date', 'proyecto_fechafin', true],
                     ['pendientes', 'Observaciones o detalles pendientes', 'text', '', false],
                     ['revisado', 'He revisado el trabajo', 'checkbox', '', true],
@@ -140,12 +139,12 @@ class FirmaProyectos extends FirmaFuenteBase
      * Valores del proyecto desde el que se envía la plantilla.
      *
      * @param Empresa $company Empresa.
-     * @param ?Cliente $customer Cliente.
+     * @param ?object $titular Titular.
      * @param ?object $record Proyecto, o null si se envía desde otro sitio.
      *
      * @return array
      */
-    public function values(Empresa $company, ?Cliente $customer, ?object $record): array
+    public function values(Empresa $company, ?object $titular, ?object $record): array
     {
         if (null === $record || $record->modelClassName() !== 'Proyecto') {
             return [];
