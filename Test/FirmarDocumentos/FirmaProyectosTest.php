@@ -48,18 +48,10 @@ final class FirmaProyectosTest extends TestCase
         self::setDefaultSettings();
     }
 
-    /** Necesita una versión de FirmarDocumentos que admita datos de otros plugins. */
-    protected function setUp(): void
-    {
-        if (false === class_exists('FacturaScripts\\Plugins\\FirmarDocumentos\\Lib\\FirmaFuenteBase')) {
-            $this->markTestSkipped('FirmarDocumentos 2.0');
-        }
-    }
-
     /** El acta lleva los datos del proyecto, y la fecha de entrega que confirma el cliente vuelve a él. */
     public function testActaDeEntrega(): void
     {
-        $this->assertSame(6, FirmaEjemplos::create());
+        $this->assertSame(5, FirmaEjemplos::create());
         $template = FirmaPlantilla::findWhere([Where::eq('ejemplo', 'entrega')]);
         $this->assertNotNull($template);
         $this->assertSame([], $template->unknownKeys());
@@ -110,6 +102,14 @@ final class FirmaProyectosTest extends TestCase
         ob_start();
         imagepng($image);
         return 'data:image/png;base64,' . base64_encode(ob_get_clean());
+    }
+
+    /** Necesita una versión de FirmarDocumentos que admita datos de otros plugins. */
+    protected function setUp(): void
+    {
+        if (false === class_exists('FacturaScripts\\Plugins\\FirmarDocumentos\\Lib\\FirmaFuenteBase')) {
+            $this->markTestSkipped('FirmarDocumentos 2.0');
+        }
     }
 
     /** Comprueba que no queden errores en el log. */
