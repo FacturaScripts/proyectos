@@ -34,6 +34,7 @@
 `Lib/ProjectStockManager::rebuild()` borra y reconstruye `proyectos_stocks` a partir de las líneas de los documentos del proyecto y de sus documentos hijos sin proyecto (los creados al agrupar). Solo actúa si el ajuste `proyectos.stock` está activo.
 
 - `actualizastock` 1 o -1 suma o resta a `cantidad`; 2 va a `pterecibir`; -2 a `reservada`.
+- Siempre se cuenta `cantidad - servido`, como hace el core con el stock del almacén: lo servido ya lo mueve el documento hijo. Contar la cantidad completa duplicaba los albaranes facturados en parte. Lo cubre `ProjectStockManagerTest`.
 - Se ignoran productos sin stock o inexistentes.
 - Ajuste `burnstock`: `Extension/Model/Stock.php` resta de `disponible` del almacén lo disponible de los proyectos; el Cron vuelve a guardar todos los stocks para aplicarlo.
 

@@ -168,7 +168,8 @@ class ProjectStockManager
         switch ($line->actualizastock) {
             case 1:
             case -1:
-                $stockData[$line->referencia]['cantidad'] += $line->actualizastock * $line->cantidad;
+                // lo servido ya lo mueve el documento hijo, igual que en el stock del core
+                $stockData[$line->referencia]['cantidad'] += $line->actualizastock * ($line->cantidad - $line->servido);
                 break;
 
             case 2:
