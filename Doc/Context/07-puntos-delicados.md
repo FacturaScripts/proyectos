@@ -11,3 +11,4 @@
 - **Versión.** La de `facturascripts.ini` la suben los revisores.
 - **Traducciones.** Solo se conserva `es_ES` (`56a8249`).
 - **Tareas huérfanas.** Si la tabla `tareas` se queda sin su clave ajena a `proyectos` (copias o importaciones sin restricciones), al borrar proyectos quedan tareas sin proyecto y el core ya no puede volver a crear la clave: toda página que cargue `TareaProyecto` falla con `Cannot add or update a child row`. `Init::deleteOrphanTasks()` las borra en `update()` antes de comprobar la tabla, igual que haría el `ON DELETE CASCADE`.
+- **Notas huérfanas.** Pasa lo mismo con `proyectos_notas` y sus claves ajenas a `proyectos` y `tareas`: `EditProyecto` falla al cargar la pestaña de notas (informes 3002 y 3459 de la forja). `Init::deleteOrphanNotes()` borra en `update()` las notas cuyo proyecto o tarea ya no existe, después de comprobar las tareas y antes de comprobar la tabla. Las notas sin tarea se conservan.

@@ -149,6 +149,9 @@ final class Init extends InitClass
         // las tareas huérfanas impiden crear la clave ajena de la tabla tareas
         $this->deleteOrphanTasks();
         new TareaProyecto();
+
+        // lo mismo con las notas, que dependen de los proyectos y de las tareas
+        $this->deleteOrphanNotes();
         new NotaProyecto();
         new StockProyecto();
 
@@ -229,6 +232,28 @@ final class Init extends InitClass
 
         // without problems = Commit
         $db->commit();
+    }
+
+    /**
+     * Elimina las notas cuyo proyecto o cuya tarea ya no existen. Solo puede haberlas si la tabla
+     * proyectos_notas se quedó sin sus claves ajenas (ON DELETE CASCADE) y, mientras existan, la base de
+     * datos rechaza volver a crearlas. Las notas sin tarea (idtarea nulo) se conservan.
+     */
+    private function deleteOrphanNotes(): void
+    {
+        $db = new DataBase();
+        if (false === $db->tableExists('proyectos_notas')) {
+            return;
+        }
+
+        if ($db->tableExists('proyectos')) {
+            $db->exec('DELETE FROM proyectos_notas WHERE idproyecto NOT IN (SELECT idproyecto FROM proyectos);');
+        }
+
+        if ($db->tableExists('tareas')) {
+            $db->exec('DELETE FROM proyectos_notas WHERE idtarea IS NOT NULL'
+                . ' AND idtarea NOT IN (SELECT idtarea FROM tareas);');
+        }
     }
 
     /**
