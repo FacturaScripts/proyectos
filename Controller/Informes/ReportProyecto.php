@@ -19,10 +19,14 @@
 
 namespace FacturaScripts\Plugins\Proyectos\Controller\Informes;
 
+use FacturaScripts\Core\DataSrc\Empresas;
 use FacturaScripts\Core\Template\Controller;
+use FacturaScripts\Dinamic\Controller\ListProyecto;
+use FacturaScripts\Dinamic\Lib\ProjectReport;
 
 /**
- * Informe de proyectos: abiertos totales, del último mes, del último año y desglose por estado.
+ * Informe de proyectos: situación de los proyectos abiertos, cuáles requieren atención y
+ * desglose por estado, cliente, usuario y mes. Los datos los calcula ProjectReport.
  *
  * Controlador condicional: al estar en Controller/Informes, el core solo lo despliega
  * en Dinamic/Controller cuando el plugin Informes está activado.
@@ -31,32 +35,17 @@ use FacturaScripts\Core\Template\Controller;
  */
 class ReportProyecto extends Controller
 {
-    /** @var array */
-    public $projectsByClient = [];
+    /** @var array Empresas entre las que filtrar; vacío si solo hay una. */
+    public $companies = [];
 
-    /** @var array */
-    public $projectsByMonth = [];
+    /** @var array Filtros aplicados: from, to e idempresa. */
+    public $filters = [];
 
-    /** @var array */
-    public $projectsByNick = [];
+    /** @var ProjectReport */
+    public $report;
 
-    /** @var array */
-    public $projectsByStatus = [];
-
-    /** @var array */
-    public $projectsByYear = [];
-
-    /** @var int */
-    public $openProjects;
-
-    /** @var int */
-    public $openProjectsLastMonth;
-
-    /** @var int */
-    public $openProjectsLastYear;
-
-    /** @var int */
-    public $totalProjects;
+    /** @var array Posición de cada estado en el filtro de ListProyecto, por idestado. */
+    public $statusFilter = [];
 
     public function getPageData(): array
     {
@@ -72,110 +61,24 @@ class ReportProyecto extends Controller
     {
         parent::run();
 
-        $this->loadTotalProjects();
-        $this->loadOpenProjects();
-        $this->loadOpenProjectsLastMonth();
-        $this->loadOpenProjectsLastYear();
-        $this->loadProjectsByStatus();
-        $this->loadProjectsByMonth();
-        $this->loadProjectsByYear();
-        $this->loadProjectsByNick();
-        $this->loadProjectsByClient();
-
-        $this->view('ReportProyecto.html.twig');
-    }
-
-    protected function loadTotalProjects(): void
-    {
-        $sql = 'SELECT COUNT(*) as total FROM proyectos';
-        $result = $this->db()->select($sql);
-        $this->totalProjects = (int)($result[0]['total'] ?? 0);
-    }
-
-    protected function loadProjectsByNick(): void
-    {
-        $sql = 'SELECT nick, COUNT(*) as total'
-            . ' FROM proyectos'
-            . ' GROUP BY nick'
-            . ' ORDER BY total DESC';
-        $this->projectsByNick = $this->db()->select($sql);
-    }
-
-    protected function loadProjectsByClient(): void
-    {
-        $sql = 'SELECT p.codcliente, c.nombre, COUNT(p.idproyecto) as total'
-            . ' FROM proyectos p'
-            . ' LEFT JOIN clientes c ON c.codcliente = p.codcliente'
-            . ' GROUP BY p.codcliente, c.nombre'
-            . ' ORDER BY total DESC';
-        $this->projectsByClient = $this->db()->select($sql);
-    }
-
-    protected function loadOpenProjects(): void
-    {
-        $sql = 'SELECT COUNT(*) as total FROM proyectos'
-            . ' WHERE editable = ' . $this->db()->var2str(true);
-        $result = $this->db()->select($sql);
-        $this->openProjects = (int)($result[0]['total'] ?? 0);
-    }
-
-    protected function loadOpenProjectsLastMonth(): void
-    {
-        $since = date('Y-m-d', strtotime('-1 month'));
-        $sql = "SELECT COUNT(*) as total FROM proyectos WHERE fecha >= '" . $since . "'";
-        $result = $this->db()->select($sql);
-        $this->openProjectsLastMonth = (int)($result[0]['total'] ?? 0);
-    }
-
-    protected function loadOpenProjectsLastYear(): void
-    {
-        $since = date('Y-m-d', strtotime('-1 year'));
-        $sql = "SELECT COUNT(*) as total FROM proyectos WHERE fecha >= '" . $since . "'";
-        $result = $this->db()->select($sql);
-        $this->openProjectsLastYear = (int)($result[0]['total'] ?? 0);
-    }
-
-    protected function loadProjectsByStatus(): void
-    {
-        $sql = 'SELECT e.idestado, e.nombre, e.color, e.editable, COUNT(p.idproyecto) as total,'
-            . ' COALESCE(SUM(p.totalventas), 0) as totalventas'
-            . ' FROM proyectos_estados e'
-            . ' LEFT JOIN proyectos p ON p.idestado = e.idestado'
-            . ' GROUP BY e.idestado, e.nombre, e.color, e.editable'
-            . ' ORDER BY total DESC';
-        $this->projectsByStatus = $this->db()->select($sql);
-    }
-
-    protected function loadProjectsByMonth(): void
-    {
-        $now = new \DateTime();
-        for ($i = 11; $i >= 0; $i--) {
-            $date = clone $now;
-            $date->modify("-$i months");
-            $this->projectsByMonth[$date->format('Y-m')] = 0;
+        if (count(Empresas::all()) > 1) {
+            $this->companies = Empresas::all();
         }
 
-        $since = (clone $now)->modify('-11 months')->format('Y-m-01');
-        $sql = "SELECT DATE_FORMAT(fecha, '%Y-%m') as periodo, COUNT(*) as total"
-            . ' FROM proyectos'
-            . " WHERE fecha >= '" . $since . "'"
-            . " GROUP BY DATE_FORMAT(fecha, '%Y-%m')"
-            . ' ORDER BY periodo ASC';
-        foreach ($this->db()->select($sql) as $row) {
-            if (isset($this->projectsByMonth[$row['periodo']])) {
-                $this->projectsByMonth[$row['periodo']] = (int)$row['total'];
+        $this->report = new ProjectReport(
+            $this->user,
+            (string)$this->request()->query('from', ''),
+            (string)$this->request()->query('to', ''),
+            (int)$this->request()->query('idempresa', '0')
+        );
+        $this->filters = $this->report->filters();
+
+        foreach (ListProyecto::statusFilterValues() as $position => $option) {
+            if (isset($option['idestado'])) {
+                $this->statusFilter[$option['idestado']] = $position;
             }
         }
-    }
 
-    protected function loadProjectsByYear(): void
-    {
-        $sql = 'SELECT YEAR(fecha) as periodo, COUNT(*) as total'
-            . ' FROM proyectos'
-            . ' GROUP BY YEAR(fecha)'
-            . ' ORDER BY periodo ASC';
-        foreach ($this->db()->select($sql) as $row) {
-            $this->projectsByYear[(string)$row['periodo']] = (int)$row['total'];
-        }
+        $this->view('ReportProyecto.html.twig');
     }
 }

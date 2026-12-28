@@ -5,286 +5,295 @@
 
 {% extends "Master/MenuBgTemplate.html.twig" %}
 
-{% block body %}
-    <div class="container-fluid">
+{# Tarjeta con un dato de los proyectos abiertos #}
+{% macro kpi(label, value, detail, icon, color) %}
+    <div class="col-xl-3 col-sm-6 mb-4">
+        <div class="card border-0 border-start border-4 border-{{ color }} shadow-sm h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <div class="small text-muted">{{ label }}</div>
+                    <div class="h3 mb-0">{{ value }}</div>
+                    <div class="small text-muted">{{ detail }}</div>
+                </div>
+                <i class="{{ icon }} fa-2x text-{{ color }}" aria-hidden="true"></i>
+            </div>
+        </div>
+    </div>
+{% endmacro %}
 
-        {# Encabezado #}
-        <div class="row mt-3 mb-4">
-            <div class="col-12 text-center">
+{# Enlace al listado de proyectos ya filtrado. Los listados solo aceptan filtros por POST. #}
+{% macro listLink(label, filters, reportFilters) %}
+    <form action="ListProyecto" method="post" class="d-inline">
+        <input type="hidden" name="activetab" value="ListProyecto"/>
+        {% for name, value in filters %}
+            <input type="hidden" name="filter{{ name }}" value="{{ value }}"/>
+        {% endfor %}
+        {% if reportFilters.from %}
+            <input type="hidden" name="filterstartfecha" value="{{ reportFilters.from }}"/>
+        {% endif %}
+        {% if reportFilters.to %}
+            <input type="hidden" name="filterendfecha" value="{{ reportFilters.to }}"/>
+        {% endif %}
+        {% if reportFilters.idempresa %}
+            <input type="hidden" name="filteridempresa" value="{{ reportFilters.idempresa }}"/>
+        {% endif %}
+        <button type="submit" class="btn btn-link p-0 text-start text-decoration-none align-baseline">{{ label }}</button>
+    </form>
+{% endmacro %}
+
+{% macro profit(value) %}
+    <span class="text-nowrap{{ value < 0 ? ' text-danger fw-bold' }}">{{ money(value) }}</span>
+{% endmacro %}
+
+{# Tabla de clientes o de usuarios, con una barra proporcional al número de proyectos #}
+{% macro groupTable(rows, title, icon, column, filterName, emptyLabel, reportFilters) %}
+    {% import _self as m %}
+    {% set max = 1 %}
+    {% for row in rows %}
+        {% set max = max(max, row.total) %}
+    {% endfor %}
+    <div class="col-12 col-xl-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">
+                <h2 class="h6 m-0"><i class="{{ icon }} me-2" aria-hidden="true"></i>{{ title }}</h2>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>{{ column }}</th>
+                            <th style="width: 30%">{{ trans('projects') }}</th>
+                            <th class="text-end">{{ trans('open-projects') }}</th>
+                            <th class="text-end">{{ trans('profits') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <td>
+                                    {% if row.others %}
+                                        <span class="text-muted">{{ trans('others') }}</span>
+                                    {% elseif row.code %}
+                                        {{ m.listLink(row.name ?: row.code, {'status': 2, (filterName): row.code}, reportFilters) }}
+                                    {% else %}
+                                        <span class="text-muted">{{ emptyLabel }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-grow-1 me-2">
+                                            <div class="rounded {{ row.others ? 'bg-secondary' : 'bg-primary' }}"
+                                                 style="height: 10px; width: {{ min(100, row.total * 100 / max) | round(1) }}%"></div>
+                                        </div>
+                                        <span class="fw-bold">{{ row.total }}</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">{{ row.opened }}</td>
+                                <td class="text-end">{{ m.profit(row.profit) }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-3">{{ trans('no-data') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endmacro %}
+
+{% import _self as m %}
+
+{% block body %}
+    {% set filters = fsc.filters %}
+    {% set totals = fsc.report.totals() %}
+    {% set attention = fsc.report.attention() %}
+    <div class="container-fluid mt-3">
+
+        {# Título y filtros #}
+        <div class="row align-items-end mb-3">
+            <div class="col-lg mb-2">
                 <h1 class="h3 mb-0">
-                    <i class="fa-brands fa-stack-overflow me-2"></i>
-                    {{ trans('projects') | capitalize }} — {{ trans('report') | capitalize }}
+                    <i class="fa-brands fa-stack-overflow me-2" aria-hidden="true"></i>{{ trans('projects-report') }}
                 </h1>
             </div>
-        </div>
-
-        {# KPI Cards #}
-        <div class="row justify-content-center">
-            <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card border-left-warning shadow h-100 py-2">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
-                                    {{ trans('total-projects') }}
-                                </div>
-                                <div class="h4 mb-0 font-weight-bold text-gray-800">{{ fsc.totalProjects }}</div>
-                            </div>
-                            <div class="col-auto">
-                                <i class="fa-brands fa-stack-overflow fa-2x text-gray-300"></i>
-                            </div>
+            <div class="col-lg-auto mb-2 d-print-none">
+                <form action="{{ fsc.url() }}" method="get" class="row g-2 align-items-end">
+                    {% if fsc.companies %}
+                        <div class="col-sm-auto">
+                            <label class="form-label small mb-0" for="idempresa">{{ trans('company') }}</label>
+                            <select class="form-select form-select-sm" name="idempresa" id="idempresa">
+                                <option value="0">{{ trans('all-companies') }}</option>
+                                {% for company in fsc.companies %}
+                                    <option value="{{ company.idempresa }}"{{ company.idempresa == filters.idempresa ? ' selected' }}>
+                                        {{ company.nombrecorto }}
+                                    </option>
+                                {% endfor %}
+                            </select>
                         </div>
+                    {% endif %}
+                    <div class="col-sm-auto">
+                        <label class="form-label small mb-0" for="from">{{ trans('created-from') }}</label>
+                        <input type="date" class="form-control form-control-sm" name="from" id="from" value="{{ filters.from }}"/>
                     </div>
-                </div>
-            </div>
-
-            <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card border-left-primary shadow h-100 py-2">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                    {{ trans('open-projects-total') }}
-                                </div>
-                                <div class="h4 mb-0 font-weight-bold text-gray-800">{{ fsc.openProjects }}</div>
-                            </div>
-                            <div class="col-auto">
-                                <i class="fa-solid fa-lock-open fa-2x text-gray-300"></i>
-                            </div>
-                        </div>
+                    <div class="col-sm-auto">
+                        <label class="form-label small mb-0" for="to">{{ trans('created-until') }}</label>
+                        <input type="date" class="form-control form-control-sm" name="to" id="to" value="{{ filters.to }}"/>
                     </div>
-                </div>
-            </div>
-
-            <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card border-left-info shadow h-100 py-2">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
-                                    {{ trans('open-projects-last-month') }}
-                                </div>
-                                <div class="h4 mb-0 font-weight-bold text-gray-800">{{ fsc.openProjectsLastMonth }}</div>
-                            </div>
-                            <div class="col-auto">
-                                <i class="fa-solid fa-calendar-days fa-2x text-gray-300"></i>
-                            </div>
-                        </div>
+                    <div class="col-sm-auto">
+                        <button type="submit" class="btn btn-sm btn-primary">
+                            <i class="fa-solid fa-filter me-1" aria-hidden="true"></i>{{ trans('filter') }}
+                        </button>
+                        {% if filters.from or filters.to or filters.idempresa %}
+                            <a href="{{ fsc.url() }}" class="btn btn-sm btn-secondary">{{ trans('clear') }}</a>
+                        {% endif %}
                     </div>
-                </div>
-            </div>
-
-            <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card border-left-success shadow h-100 py-2">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
-                                    {{ trans('open-projects-last-year') }}
-                                </div>
-                                <div class="h4 mb-0 font-weight-bold text-gray-800">{{ fsc.openProjectsLastYear }}</div>
-                            </div>
-                            <div class="col-auto">
-                                <i class="fa-solid fa-calendar fa-2x text-gray-300"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
 
-        {# Gráficos por mes y por año #}
+        {# Situación de los proyectos abiertos #}
         <div class="row">
-            <div class="col-12 col-lg-8 mb-4">
-                <div class="card shadow">
+            {{ m.kpi(trans('open-projects-total'), totals.opened,
+                trans('projects-of-total', {'%total%': totals.total}), 'fa-solid fa-lock-open', 'primary') }}
+            {{ m.kpi(trans('overdue-projects'), totals.overdue, trans('overdue-projects-desc'),
+                'fa-solid fa-calendar-xmark', totals.overdue ? 'danger' : 'success') }}
+            {{ m.kpi(trans('total-pending-invoice'), money(totals.pending), trans('in-open-projects'),
+                'fa-solid fa-file-invoice', totals.pending > 0 ? 'warning' : 'success') }}
+            {{ m.kpi(trans('profits'), money(totals.profit),
+                totals.margin is null ? trans('in-open-projects') : trans('margin-in-open-projects', {'%margin%': number(totals.margin, 1)}),
+                'fa-solid fa-coins', totals.profit < 0 ? 'danger' : 'success') }}
+        </div>
+
+        {# Proyectos que requieren atención #}
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h2 class="h6 m-0">
+                    <i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>{{ trans('projects-need-attention') }}
+                    {% if totals.attention %}
+                        <span class="badge bg-danger ms-1">{{ totals.attention }}</span>
+                    {% endif %}
+                </h2>
+                <div class="small text-muted">{{ trans('projects-need-attention-desc') }}</div>
+            </div>
+            {% if attention is empty %}
+                <div class="card-body text-center text-muted">
+                    <i class="fa-solid fa-circle-check text-success me-1" aria-hidden="true"></i>
+                    {{ trans('no-projects-need-attention') }}
+                </div>
+            {% else %}
+                <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th>{{ trans('project') }}</th>
+                                <th class="d-none d-md-table-cell">{{ trans('customer') }}</th>
+                                <th class="d-none d-md-table-cell">{{ trans('admin') }}</th>
+                                <th>{{ trans('reason') }}</th>
+                                <th class="text-end">{{ trans('end-date') }}</th>
+                                <th class="text-end">{{ trans('profits') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in attention %}
+                                <tr>
+                                    <td><a href="EditProyecto?code={{ row.idproyecto }}">{{ row.nombre }}</a></td>
+                                    <td class="d-none d-md-table-cell">{{ row.cliente ?: row.codcliente }}</td>
+                                    <td class="d-none d-md-table-cell">{{ row.nick }}</td>
+                                    <td>
+                                        {% if row.days > 0 %}
+                                            <span class="badge bg-warning text-dark">
+                                                {{ row.days == 1 ? trans('one-day-late') : trans('days-late', {'%days%': row.days}) }}
+                                            </span>
+                                        {% endif %}
+                                        {% if row.beneficio < 0 %}
+                                            <span class="badge bg-danger">{{ trans('with-losses') }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end text-nowrap">{{ row.fechafin ? row.fechafin | date('d-m-Y') : '-' }}</td>
+                                    <td class="text-end">{{ m.profit(row.beneficio) }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if totals.attention > attention | length %}
+                    <div class="card-footer small text-muted">
+                        {{ trans('showing-first-projects', {'%shown%': attention | length, '%total%': totals.attention}) }}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <div class="row">
+            {# Por estado #}
+            <div class="col-12 col-xl-6 mb-4">
+                <div class="card shadow-sm h-100">
                     <div class="card-header">
-                        <h6 class="m-0 font-weight-bold text-primary">
-                            <i class="fa-solid fa-chart-bar me-2"></i>
-                            {{ trans('projects-by-month') }}
-                        </h6>
+                        <h2 class="h6 m-0">
+                            <i class="fa-solid fa-tags me-2" aria-hidden="true"></i>{{ trans('projects-by-status') }}
+                        </h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>{{ trans('status') }}</th>
+                                    <th class="text-end">{{ trans('projects') }}</th>
+                                    <th class="text-end">{{ trans('sales') }}</th>
+                                    <th class="text-end">{{ trans('profits') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in fsc.report.byStatus() %}
+                                    <tr>
+                                        <td class="text-nowrap">
+                                            <span class="d-inline-block rounded me-1 bg-{{ row.color ?: 'secondary' }}"
+                                                  style="width: 14px; height: 14px; vertical-align: middle;"></span>
+                                            {% if fsc.statusFilter[row.code] is defined %}
+                                                {{ m.listLink(row.name, {'status': fsc.statusFilter[row.code]}, filters) }}
+                                            {% else %}
+                                                {{ row.name }}
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-end fw-bold">{{ row.total }}</td>
+                                        <td class="text-end text-nowrap">{{ money(row.sales) }}</td>
+                                        <td class="text-end">{{ m.profit(row.profit) }}</td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-3">{{ trans('no-data') }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            {# Creados por mes #}
+            <div class="col-12 col-xl-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header">
+                        <h2 class="h6 m-0">
+                            <i class="fa-solid fa-chart-column me-2" aria-hidden="true"></i>{{ trans('projects-created-by-month') }}
+                        </h2>
                     </div>
                     <div class="card-body">
-                        <div style="position:relative;height:300px;">
+                        <div style="position: relative; height: 240px;">
                             <canvas id="chartByMonth"></canvas>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-lg-4 mb-4">
-                <div class="card shadow">
-                    <div class="card-header">
-                        <h6 class="m-0 font-weight-bold text-primary">
-                            <i class="fa-solid fa-chart-bar me-2"></i>
-                            {{ trans('projects-by-year') }}
-                        </h6>
-                    </div>
-                    <div class="card-body">
-                        <div style="position:relative;height:300px;">
-                            <canvas id="chartByYear"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
 
-        {# Tabla por estado #}
         <div class="row">
-            <div class="col-12 mb-4">
-                <div class="card shadow">
-                    <div class="card-header">
-                        <h6 class="m-0 font-weight-bold text-primary">
-                            <i class="fa-solid fa-chart-pie me-2"></i>
-                            {{ trans('projects-by-status') }}
-                        </h6>
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table table-hover mb-0">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>{{ trans('status') }}</th>
-                                        <th class="text-end">{{ trans('quantity') }}</th>
-                                        <th class="text-end">{{ trans('sales') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for row in fsc.projectsByStatus %}
-                                        <tr>
-                                            <td>
-                                                <a href="{{ row.editable ? 'ListProyecto' : 'ListProyecto?activetab=ListProyecto-closed' }}">
-                                                    {% if row.color %}
-                                                        <span class="d-inline-block me-2 rounded"
-                                                              style="width:14px;height:14px;background-color:{{ row.color }};vertical-align:middle;"></span>
-                                                    {% else %}
-                                                        <span class="d-inline-block me-2 rounded bg-secondary"
-                                                              style="width:14px;height:14px;vertical-align:middle;"></span>
-                                                    {% endif %}
-                                                    {{ row.nombre }}
-                                                </a>
-                                            </td>
-                                            <td class="text-end fw-bold">{{ row.total }}</td>
-                                            <td class="text-end">{{ money(row.totalventas) }}</td>
-                                        </tr>
-                                    {% else %}
-                                        <tr>
-                                            <td colspan="3" class="text-center text-muted py-3">
-                                                {{ trans('no-data') }}
-                                            </td>
-                                        </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {# Tablas por administrador y cliente #}
-        <div class="row">
-            <div class="col-12 col-lg-6 mb-4">
-                <div class="card shadow">
-                    <div class="card-header">
-                        <h6 class="m-0 font-weight-bold text-primary">
-                            <i class="fa-solid fa-user me-2"></i>
-                            {{ trans('projects-by-nick') }}
-                        </h6>
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="p-3 pb-0">
-                            <canvas id="chartByNick" height="240"></canvas>
-                        </div>
-                        <div class="text-end px-3 py-1 border-top">
-                            <a class="small text-muted text-decoration-none" data-bs-toggle="collapse"
-                               href="#collapseNick" role="button" aria-expanded="false">
-                                <i class="fa-solid fa-list fa-xs me-1"></i> Ver detalle
-                            </a>
-                        </div>
-                        <div class="collapse" id="collapseNick">
-                            <div class="table-responsive" style="max-height:380px;overflow-y:auto;">
-                                <table class="table table-hover table-sm mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>{{ trans('admin') }}</th>
-                                            <th class="text-end">{{ trans('quantity') }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for row in fsc.projectsByNick %}
-                                            <tr>
-                                                <td>
-                                                    {% if row.nick %}
-                                                        <a href="EditUser?code={{ row.nick }}">{{ row.nick }}</a>
-                                                    {% else %}
-                                                        ---
-                                                    {% endif %}
-                                                </td>
-                                                <td class="text-end fw-bold">{{ row.total }}</td>
-                                            </tr>
-                                        {% else %}
-                                            <tr>
-                                                <td colspan="2" class="text-center text-muted py-3">{{ trans('no-data') }}</td>
-                                            </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-lg-6 mb-4">
-                <div class="card shadow">
-                    <div class="card-header">
-                        <h6 class="m-0 font-weight-bold text-primary">
-                            <i class="fa-solid fa-building me-2"></i>
-                            {{ trans('projects-by-client') }}
-                        </h6>
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="p-3 pb-0">
-                            <canvas id="chartByClient" height="240"></canvas>
-                        </div>
-                        <div class="text-end px-3 py-1 border-top">
-                            <a class="small text-muted text-decoration-none" data-bs-toggle="collapse"
-                               href="#collapseClient" role="button" aria-expanded="false">
-                                <i class="fa-solid fa-list fa-xs me-1"></i> Ver detalle
-                            </a>
-                        </div>
-                        <div class="collapse" id="collapseClient">
-                            <div class="table-responsive" style="max-height:380px;overflow-y:auto;">
-                                <table class="table table-hover table-sm mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>{{ trans('customer') }}</th>
-                                            <th class="text-end">{{ trans('quantity') }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for row in fsc.projectsByClient %}
-                                            <tr>
-                                                <td>
-                                                    {% if row.codcliente %}
-                                                        <a href="EditCliente?code={{ row.codcliente }}">{{ row.nombre ?: row.codcliente }}</a>
-                                                    {% else %}
-                                                        ---
-                                                    {% endif %}
-                                                </td>
-                                                <td class="text-end fw-bold">{{ row.total }}</td>
-                                            </tr>
-                                        {% else %}
-                                            <tr>
-                                                <td colspan="2" class="text-center text-muted py-3">{{ trans('no-data') }}</td>
-                                            </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {{ m.groupTable(fsc.report.byCustomer(), trans('projects-by-client'), 'fa-solid fa-users',
+                trans('customer'), 'codcliente', trans('without-customer'), filters) }}
+            {{ m.groupTable(fsc.report.byUser(), trans('projects-by-nick'), 'fa-solid fa-user',
+                trans('admin'), 'nick', trans('without-assigned-user'), filters) }}
         </div>
 
     </div>
@@ -294,55 +303,20 @@
     {{ parent() }}
     <script src="{{ asset('node_modules/chart.js/dist/chart.umd.min.js') }}"></script>
     <script>
-        var monthData  = {{ fsc.projectsByMonth  | json_encode | raw }};
-        var yearData   = {{ fsc.projectsByYear   | json_encode | raw }};
-        var nickData   = {{ fsc.projectsByNick   | json_encode | raw }};
-        var clientData = {{ fsc.projectsByClient | json_encode | raw }};
-
-        var PALETTE = ['#4e73df','#1cc88a','#36b9cc','#f6c23e','#e74a3b','#858796'];
-
-        function donutChart(canvasId, data, labelKey) {
-            if (!data.length) { return; }
-            var MAX = 5;
-            var labels, values;
-            if (data.length > MAX) {
-                labels = data.slice(0, MAX).map(function (r) { return r[labelKey] || '---'; });
-                values = data.slice(0, MAX).map(function (r) { return parseInt(r.total); });
-                var rest = data.slice(MAX).reduce(function (sum, r) { return sum + parseInt(r.total); }, 0);
-                labels.push('Otros');
-                values.push(rest);
-            } else {
-                labels = data.map(function (r) { return r[labelKey] || '---'; });
-                values = data.map(function (r) { return parseInt(r.total); });
-            }
-            var colors = labels.map(function (_, i) { return PALETTE[i % PALETTE.length]; });
-            new Chart(document.getElementById(canvasId).getContext('2d'), {
-                type: 'doughnut',
-                data: {labels: labels, datasets: [{data: values, backgroundColor: colors}]},
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '60%',
-                    plugins: {
-                        legend: {position: 'bottom', labels: {font: {size: 12}}}
-                    }
-                }
-            });
-        }
-
         $(document).ready(function () {
-            var monthLabels = Object.keys(monthData).map(function (k) {
-                var p = k.split('-');
-                return new Date(p[0], p[1] - 1).toLocaleDateString('es-ES', {month: 'short', year: '2-digit'});
+            var months = {{ fsc.report.byMonth() | json_encode | raw }};
+            var labels = Object.keys(months).map(function (key) {
+                var parts = key.split('-');
+                return new Date(parts[0], parts[1] - 1).toLocaleDateString(undefined, {month: 'short', year: '2-digit'});
             });
 
             new Chart(document.getElementById('chartByMonth').getContext('2d'), {
                 type: 'bar',
                 data: {
-                    labels: monthLabels,
+                    labels: labels,
                     datasets: [{
-                        label: '{{ trans('projects') | capitalize }}',
-                        data: Object.values(monthData),
+                        label: {{ trans('projects') | json_encode | raw }},
+                        data: Object.values(months),
                         backgroundColor: '#4e73df'
                     }]
                 },
@@ -350,38 +324,14 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        y: {beginAtZero: true, ticks: {callback: function (v) { return Number.isInteger(v) ? v : ''; }}}
+                        x: {grid: {display: false}},
+                        y: {beginAtZero: true, ticks: {precision: 0}}
                     },
                     plugins: {
                         legend: {display: false}
                     }
                 }
             });
-
-            new Chart(document.getElementById('chartByYear').getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: Object.keys(yearData),
-                    datasets: [{
-                        label: '{{ trans('projects') | capitalize }}',
-                        data: Object.values(yearData),
-                        backgroundColor: '#1cc88a'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {beginAtZero: true, ticks: {callback: function (v) { return Number.isInteger(v) ? v : ''; }}}
-                    },
-                    plugins: {
-                        legend: {display: false}
-                    }
-                }
-            });
-
-            donutChart('chartByNick',   nickData,   'nick');
-            donutChart('chartByClient', clientData, 'nombre');
         });
     </script>
 {% endblock %}

@@ -11,7 +11,7 @@ en el mismo trabajo que cambia el código.
 
 - [`01-arquitectura.md`](01-arquitectura.md): piezas del plugin, extensiones del core y dependencias opcionales.
 - [`02-modelo-de-datos.md`](02-modelo-de-datos.md): tablas, modelos, estados, fases y columnas calculadas.
-- [`03-flujos.md`](03-flujos.md): vincular documentos, totales, stock, estado desde tareas, adjuntos, código, cron y kanban.
+- [`03-flujos.md`](03-flujos.md): vincular documentos, totales, stock, estado desde tareas, adjuntos, código, cron, kanban e informe de proyectos.
 - [`04-permisos-y-visibilidad.md`](04-permisos-y-visibilidad.md): rol, proyectos privados y comprobaciones de `EditProyecto`.
 - [`05-configuracion.md`](05-configuracion.md): ajustes `proyectos` y su efecto.
 - [`06-integraciones.md`](06-integraciones.md): Servicios, FacturasProgramadas, Randomizer y API.

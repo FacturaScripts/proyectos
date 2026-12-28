@@ -23,6 +23,7 @@ use FacturaScripts\Core\Lib\ExtendedController\ListController;
 use FacturaScripts\Core\Lib\ExtendedController\ListView;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
+use FacturaScripts\Dinamic\Model\CodeModel;
 use FacturaScripts\Dinamic\Model\EstadoProyecto;
 use FacturaScripts\Dinamic\Model\Proyecto;
 
@@ -40,6 +41,41 @@ class ListProyecto extends ListController
         $data['title'] = 'projects';
         $data['icon'] = 'fa-brands fa-stack-overflow';
         return $data;
+    }
+
+    /**
+     * Valores del filtro de estado: los abiertos, los cerrados, todos y cada uno de los estados.
+     * La posición es el valor que se envía en el filtro, y también se guarda en los filtros de los
+     * usuarios, así que no se debe cambiar. El informe de proyectos la usa para enlazar aquí.
+     *
+     * @return array
+     */
+    public static function statusFilterValues(): array
+    {
+        $values = [
+            ['label' => Tools::trans('only-active'), 'where' => [Where::eq('editable', true)]],
+            ['label' => Tools::trans('only-closed'), 'where' => [Where::eq('editable', false)]],
+            ['label' => Tools::trans('all'), 'where' => []]
+        ];
+        foreach (CodeModel::all('proyectos_estados', 'idestado', 'nombre') as $status) {
+            $values[] = [
+                'label' => $status->description,
+                'where' => [Where::eq('idestado', $status->code)],
+                'idestado' => $status->code
+            ];
+        }
+
+        return $values;
+    }
+
+    /** Añade el filtro de empresa si hay más de una. */
+    protected function addCompanyFilter(string $viewName): void
+    {
+        $companies = $this->codeModel->all('empresas', 'idempresa', 'nombrecorto');
+        // la primera opción es la vacía
+        if (count($companies) > 2) {
+            $this->listView($viewName)->addFilterSelect('idempresa', 'company', 'idempresa', $companies);
+        }
     }
 
     protected function createViews()
@@ -63,17 +99,8 @@ class ListProyecto extends ListController
 
         // filtros
         $users = $this->codeModel->all('users', 'nick', 'nick');
-        $where = [
-            ['label' => Tools::trans('only-active'), 'where' => [Where::eq('editable', true)]],
-            ['label' => Tools::trans('only-closed'), 'where' => [Where::eq('editable', false)]],
-            ['label' => Tools::trans('all'), 'where' => []]
-        ];
-        foreach ($this->codeModel->all('proyectos_estados', 'idestado', 'nombre') as $status) {
-            $where[] = ['label' => ($status->description ?? $status->nombre), 'where' => [Where::eq('idestado', $status->code)]];
-        }
-
         $this->listView($viewName)
-            ->addFilterSelectWhere('status', $where)
+            ->addFilterSelectWhere('status', static::statusFilterValues())
             ->addFilterPeriod('fecha', 'date', 'fecha')
             ->addFilterAutocomplete('codcliente', 'customer', 'codcliente', 'clientes', 'codcliente', 'nombre')
             ->addFilterSelect('nick', 'admin', 'nick', $users)
@@ -83,6 +110,7 @@ class ListProyecto extends ListController
             ->addFilterNumber('totalventas-lt', 'total-sales', 'totalventas', '<=')
             ->addFilterCheckbox('numdocs', 'has-attachments', 'numdocs', '!=', 0);
 
+        $this->addCompanyFilter($viewName);
         $this->setProjectColors($viewName);
     }
 
@@ -185,6 +213,7 @@ class ListProyecto extends ListController
             ->setSettings('btnNew', false)
             ->setSettings('btnDelete', false);
 
+        $this->addCompanyFilter($viewName);
         $this->setProjectColors($viewName);
     }
 }

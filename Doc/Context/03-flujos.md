@@ -65,6 +65,16 @@ También fija `fechacompletado` al entrar en una fase completada y envía correo
 
 `Controller/KanbanProyectos.php` muestra las tareas de un proyecto por fase (SortableJS). Mover una tarea exige permiso de modificación, token válido, proyecto visible y editable (`e917f0e`, `30db375`).
 
+## Informe de proyectos
+
+`Controller/Informes/ReportProyecto.php` solo recoge los filtros (fechas de creación y empresa); los datos los calcula `Lib/ProjectReport` y la vista los pinta.
+
+- Todas las consultas parten de `Proyecto::visibleProjectsSql()`. Antes contaba todos los proyectos y mostraba datos de los privados y de otras empresas a cualquiera con acceso al informe.
+- Las cifras de arriba son solo de proyectos abiertos: entre los cerrados están los rechazados, que conservan las ventas de sus presupuestos, y ningún campo del estado los distingue de los completados.
+- El SQL usa `EXTRACT`, válido en MySQL y PostgreSQL. Los meses se restan desde el día 1; desde el 29, 30 o 31 se saltaban los meses cortos.
+- Los enlaces a `ListProyecto` son formularios POST, porque el core no lee los filtros de la URL. El estado se envía por su posición en `ListProyecto::statusFilterValues()`; no cambies ese orden, también está en los filtros guardados por los usuarios.
+- `EstadoProyecto::color` es un nombre de color de Bootstrap (`success`), no un color CSS.
+
 ## Al cambiarlo
 
 Cualquier cambio en cómo se guarda un documento con proyecto debe seguir llamando a `rebuild()` y `recalculate()`. Prueba con `Test/main/ProjectTotalManagerTest.php` y `Test/main/ProjectDocumentLinkerTest.php`.

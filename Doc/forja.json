@@ -118,6 +118,14 @@
                 }
             }
         },
+        "informe-de-proyectos.md": {
+            "title": "Informe de proyectos",
+            "title_short": "Informe de proyectos",
+            "ordernum": 7,
+            "keywords": "proyectos, informe, beneficio, fuera de plazo, pendiente de facturar",
+            "controllers": "ReportProyecto",
+            "visibility": true
+        },
         "agrupar-documentos-por-proyectos.md": {
             "title": "Agrupar Documentos (Presupuestos, Pedidos, Facturas o Albaranes) por Proyectos",
             "title_short": "Agrupar documentos de compra y venta",
