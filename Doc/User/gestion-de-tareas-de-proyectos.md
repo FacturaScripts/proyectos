@@ -27,10 +27,13 @@ Entra en **Proyectos → Tareas**. Aquí tienes tres pestañas:
 1. **Mis tareas**: las asignadas a ti.
 2. **Privado**: las de los proyectos privados en los que participas.
 
+En los filtros, cambia **Todas las tareas** por **Tareas abiertas**, **Tareas retrasadas** o **Sin asignar** para ver solo esas. Ninguna de las tres incluye las de proyectos cerrados.
+
 En la pestaña **Tareas**, un administrador ve todas; el resto, solo las de proyectos que puede ver. Si creas una tarea desde aquí, elige el proyecto en el formulario.
 
 ## Ver también
 
 - [Fases de tareas](fases-de-tareas.md)
 - [Kanban de proyectos](kanban-de-proyectos.md)
+- [Informe de tareas](informe-de-tareas.md)
 - [Notas y usuarios de un proyecto](notas-y-usuarios-del-proyecto.md)

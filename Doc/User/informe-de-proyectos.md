@@ -43,3 +43,4 @@ Tus proyectos privados cuentan en el informe, pero en el listado están en la pe
 
 - [Cómo crear un proyecto](como-crear-un-proyecto.md)
 - [Estados de proyectos](estados-de-proyectos.md)
+- [Informe de tareas](informe-de-tareas.md)

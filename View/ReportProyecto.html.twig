@@ -5,42 +5,6 @@
 
 {% extends "Master/MenuBgTemplate.html.twig" %}
 
-{# Tarjeta con un dato de los proyectos abiertos #}
-{% macro kpi(label, value, detail, icon, color) %}
-    <div class="col-xl-3 col-sm-6 mb-4">
-        <div class="card border-0 border-start border-4 border-{{ color }} shadow-sm h-100">
-            <div class="card-body d-flex align-items-center">
-                <div class="flex-grow-1">
-                    <div class="small text-muted">{{ label }}</div>
-                    <div class="h3 mb-0">{{ value }}</div>
-                    <div class="small text-muted">{{ detail }}</div>
-                </div>
-                <i class="{{ icon }} fa-2x text-{{ color }}" aria-hidden="true"></i>
-            </div>
-        </div>
-    </div>
-{% endmacro %}
-
-{# Enlace al listado de proyectos ya filtrado. Los listados solo aceptan filtros por POST. #}
-{% macro listLink(label, filters, reportFilters) %}
-    <form action="ListProyecto" method="post" class="d-inline">
-        <input type="hidden" name="activetab" value="ListProyecto"/>
-        {% for name, value in filters %}
-            <input type="hidden" name="filter{{ name }}" value="{{ value }}"/>
-        {% endfor %}
-        {% if reportFilters.from %}
-            <input type="hidden" name="filterstartfecha" value="{{ reportFilters.from }}"/>
-        {% endif %}
-        {% if reportFilters.to %}
-            <input type="hidden" name="filterendfecha" value="{{ reportFilters.to }}"/>
-        {% endif %}
-        {% if reportFilters.idempresa %}
-            <input type="hidden" name="filteridempresa" value="{{ reportFilters.idempresa }}"/>
-        {% endif %}
-        <button type="submit" class="btn btn-link p-0 text-start text-decoration-none align-baseline">{{ label }}</button>
-    </form>
-{% endmacro %}
-
 {% macro profit(value) %}
     <span class="text-nowrap{{ value < 0 ? ' text-danger fw-bold' }}">{{ money(value) }}</span>
 {% endmacro %}
@@ -48,6 +12,7 @@
 {# Tabla de clientes o de usuarios, con una barra proporcional al número de proyectos #}
 {% macro groupTable(rows, title, icon, column, filterName, emptyLabel, reportFilters) %}
     {% import _self as m %}
+    {% import 'Macro/ProjectReport.html.twig' as r %}
     {% set max = 1 %}
     {% for row in rows %}
         {% set max = max(max, row.total) %}
@@ -74,19 +39,13 @@
                                     {% if row.others %}
                                         <span class="text-muted">{{ trans('others') }}</span>
                                     {% elseif row.code %}
-                                        {{ m.listLink(row.name ?: row.code, {'status': 2, (filterName): row.code}, reportFilters) }}
+                                        {{ r.listLink('ListProyecto', row.name ?: row.code, {'status': 2, (filterName): row.code}, reportFilters) }}
                                     {% else %}
                                         <span class="text-muted">{{ emptyLabel }}</span>
                                     {% endif %}
                                 </td>
                                 <td>
-                                    <div class="d-flex align-items-center">
-                                        <div class="flex-grow-1 me-2">
-                                            <div class="rounded {{ row.others ? 'bg-secondary' : 'bg-primary' }}"
-                                                 style="height: 10px; width: {{ min(100, row.total * 100 / max) | round(1) }}%"></div>
-                                        </div>
-                                        <span class="fw-bold">{{ row.total }}</span>
-                                    </div>
+                                    {{ r.bar(row.total, max, row.others) }}
                                 </td>
                                 <td class="text-end">{{ row.opened }}</td>
                                 <td class="text-end">{{ m.profit(row.profit) }}</td>
@@ -104,6 +63,7 @@
 {% endmacro %}
 
 {% import _self as m %}
+{% import 'Macro/ProjectReport.html.twig' as r %}
 
 {% block body %}
     {% set filters = fsc.filters %}
@@ -119,49 +79,19 @@
                 </h1>
             </div>
             <div class="col-lg-auto mb-2 d-print-none">
-                <form action="{{ fsc.url() }}" method="get" class="row g-2 align-items-end">
-                    {% if fsc.companies %}
-                        <div class="col-sm-auto">
-                            <label class="form-label small mb-0" for="idempresa">{{ trans('company') }}</label>
-                            <select class="form-select form-select-sm" name="idempresa" id="idempresa">
-                                <option value="0">{{ trans('all-companies') }}</option>
-                                {% for company in fsc.companies %}
-                                    <option value="{{ company.idempresa }}"{{ company.idempresa == filters.idempresa ? ' selected' }}>
-                                        {{ company.nombrecorto }}
-                                    </option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                    {% endif %}
-                    <div class="col-sm-auto">
-                        <label class="form-label small mb-0" for="from">{{ trans('created-from') }}</label>
-                        <input type="date" class="form-control form-control-sm" name="from" id="from" value="{{ filters.from }}"/>
-                    </div>
-                    <div class="col-sm-auto">
-                        <label class="form-label small mb-0" for="to">{{ trans('created-until') }}</label>
-                        <input type="date" class="form-control form-control-sm" name="to" id="to" value="{{ filters.to }}"/>
-                    </div>
-                    <div class="col-sm-auto">
-                        <button type="submit" class="btn btn-sm btn-primary">
-                            <i class="fa-solid fa-filter me-1" aria-hidden="true"></i>{{ trans('filter') }}
-                        </button>
-                        {% if filters.from or filters.to or filters.idempresa %}
-                            <a href="{{ fsc.url() }}" class="btn btn-sm btn-secondary">{{ trans('clear') }}</a>
-                        {% endif %}
-                    </div>
-                </form>
+                {{ r.filterForm(fsc.url(), fsc.companies, filters, trans('created-from'), trans('created-until')) }}
             </div>
         </div>
 
         {# Situación de los proyectos abiertos #}
         <div class="row">
-            {{ m.kpi(trans('open-projects-total'), totals.opened,
+            {{ r.kpi(trans('open-projects-total'), totals.opened,
                 trans('projects-of-total', {'%total%': totals.total}), 'fa-solid fa-lock-open', 'primary') }}
-            {{ m.kpi(trans('overdue-projects'), totals.overdue, trans('overdue-projects-desc'),
+            {{ r.kpi(trans('overdue-projects'), totals.overdue, trans('overdue-projects-desc'),
                 'fa-solid fa-calendar-xmark', totals.overdue ? 'danger' : 'success') }}
-            {{ m.kpi(trans('total-pending-invoice'), money(totals.pending), trans('in-open-projects'),
+            {{ r.kpi(trans('total-pending-invoice'), money(totals.pending), trans('in-open-projects'),
                 'fa-solid fa-file-invoice', totals.pending > 0 ? 'warning' : 'success') }}
-            {{ m.kpi(trans('profits'), money(totals.profit),
+            {{ r.kpi(trans('profits'), money(totals.profit),
                 totals.margin is null ? trans('in-open-projects') : trans('margin-in-open-projects', {'%margin%': number(totals.margin, 1)}),
                 'fa-solid fa-coins', totals.profit < 0 ? 'danger' : 'success') }}
         </div>
@@ -203,9 +133,7 @@
                                     <td class="d-none d-md-table-cell">{{ row.nick }}</td>
                                     <td>
                                         {% if row.days > 0 %}
-                                            <span class="badge bg-warning text-dark">
-                                                {{ row.days == 1 ? trans('one-day-late') : trans('days-late', {'%days%': row.days}) }}
-                                            </span>
+                                            {{ r.daysLate(row.days) }}
                                         {% endif %}
                                         {% if row.beneficio < 0 %}
                                             <span class="badge bg-danger">{{ trans('with-losses') }}</span>
@@ -252,7 +180,7 @@
                                             <span class="d-inline-block rounded me-1 bg-{{ row.color ?: 'secondary' }}"
                                                   style="width: 14px; height: 14px; vertical-align: middle;"></span>
                                             {% if fsc.statusFilter[row.code] is defined %}
-                                                {{ m.listLink(row.name, {'status': fsc.statusFilter[row.code]}, filters) }}
+                                                {{ r.listLink('ListProyecto', row.name, {'status': fsc.statusFilter[row.code]}, filters) }}
                                             {% else %}
                                                 {{ row.name }}
                                             {% endif %}

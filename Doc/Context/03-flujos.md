@@ -65,17 +65,20 @@ También fija `fechacompletado` al entrar en una fase completada y envía correo
 
 `Controller/KanbanProyectos.php` muestra las tareas de un proyecto por fase (SortableJS). Mover una tarea exige permiso de modificación, token válido, proyecto visible y editable (`e917f0e`, `30db375`).
 
-## Informe de proyectos
+## Informes de proyectos y de tareas
 
-`Controller/Informes/ReportProyecto.php` solo recoge los filtros (fechas de creación y empresa); los datos los calcula `Lib/ProjectReport` y la vista los pinta.
+`Controller/Informes/ReportProyecto.php` y `ReportTareaProyecto.php` solo recogen los filtros (fechas de creación y empresa); los datos los calculan `Lib/ProjectReport` y `Lib/TaskReport`, y las vistas los pintan. Lo común está en `Lib/BaseReport` (filtros, visibilidad, meses y fila «Otros») y en `View/Macro/ProjectReport.html.twig` (tarjetas, enlaces, filtros y barras).
 
-- Todas las consultas parten de `Proyecto::visibleProjectsSql()`. Antes contaba todos los proyectos y mostraba datos de los privados y de otras empresas a cualquiera con acceso al informe.
-- Las cifras de arriba son solo de proyectos abiertos: entre los cerrados están los rechazados, que conservan las ventas de sus presupuestos, y ningún campo del estado los distingue de los completados.
+- Toda consulta debe llevar `BaseReport::where()`, que parte de `Proyecto::visibleProjectsSql()`. Antes contaba todos los proyectos y mostraba datos de los privados y de otras empresas a cualquiera con acceso al informe.
+- Las cifras de arriba del informe de proyectos son solo de los abiertos: entre los cerrados están los rechazados, que conservan las ventas de sus presupuestos, y ningún campo del estado los distingue de los completados.
 - El SQL usa `EXTRACT`, válido en MySQL y PostgreSQL. Los meses se restan desde el día 1; desde el 29, 30 o 31 se saltaban los meses cortos.
 - Los enlaces a `ListProyecto` son formularios POST, porque el core no lee los filtros de la URL. El estado se envía por su posición en `ListProyecto::statusFilterValues()`; no cambies ese orden, también está en los filtros guardados por los usuarios.
 - `EstadoProyecto::color` es un nombre de color de Bootstrap (`success`), no un color CSS.
 
-`Controller/Informes/ReportTareaProyecto.php`, el informe de tareas, aplica la misma visibilidad: toda consulta sobre `tareas` debe llevar la condición de `visible()`.
+En el informe de tareas:
+
+- Una tarea está abierta si su fase no es completada ni cancelada **y su proyecto está abierto**. Al cerrar un proyecto no se tocan sus tareas, y antes seguían saliendo como abiertas y retrasadas. El filtro `situation` de `ListTareaProyecto` repite la misma regla para que los enlaces cuadren; si cambias una, cambia la otra. Sus posiciones tampoco se pueden cambiar.
+- `fechacompletado` existe desde la versión 5.31 y no se rellenó en las tareas anteriores, porque la fecha sería inventada. Por eso el informe avisa de cuántas completadas no salen en el gráfico, y la media de días es solo de las completadas en los últimos 30.
 
 ## Al cambiarlo
 

@@ -21,9 +21,9 @@ namespace FacturaScripts\Plugins\Proyectos\Controller;
 
 use FacturaScripts\Core\Lib\ExtendedController\ListController;
 use FacturaScripts\Core\Lib\ExtendedController\ListView;
+use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Model\Proyecto;
-
 
 /**
  * Description of ListTarea
@@ -40,6 +40,32 @@ class ListTareaProyecto extends ListController
         $data['title'] = 'tasks';
         $data['icon'] = 'fa-solid fa-project-diagram';
         return $data;
+    }
+
+    /**
+     * Filtros que usan los enlaces del informe de tareas: situación de la tarea y, si hay más de una, empresa.
+     * La posición de cada situación es el valor que se envía en el filtro, y también se guarda en los filtros
+     * de los usuarios, así que no se debe cambiar.
+     */
+    protected function addReportFilters(string $viewName): void
+    {
+        // abiertas con la misma regla que TaskReport: fase sin terminar, en un proyecto abierto
+        $open = [
+            Where::in('tareas.idfase', 'SELECT idfase FROM tareas_fases WHERE tipo IS NULL OR tipo NOT IN (0, 1)'),
+            Where::eq('proyectos.editable', true)
+        ];
+        $this->listView($viewName)->addFilterSelectWhere('situation', [
+            ['label' => Tools::trans('all-tasks'), 'where' => []],
+            ['label' => Tools::trans('open-tasks'), 'where' => $open],
+            ['label' => Tools::trans('overdue-tasks'), 'where' => array_merge($open, [Where::lt('tareas.fechafin', date('Y-m-d'))])],
+            ['label' => Tools::trans('unassigned-tasks'), 'where' => array_merge($open, [Where::isNull('tareas.nick')])]
+        ]);
+
+        // la primera opción es la vacía
+        $companies = $this->codeModel->all('empresas', 'idempresa', 'nombrecorto');
+        if (count($companies) > 2) {
+            $this->listView($viewName)->addFilterSelect('idempresa', 'company', 'proyectos.idempresa', $companies);
+        }
     }
 
     protected function createViews()
@@ -67,6 +93,7 @@ class ListTareaProyecto extends ListController
             ->addFilterPeriod('fechafin', 'end-date', 'tareas.fechafin')
             ->addFilterAutocomplete('idproyecto', 'project', 'tareas.idproyecto', 'proyectos', 'idproyecto', 'nombre')
             ->addFilterSelect('idfase', 'phase', 'tareas.idfase', $status);
+        $this->addReportFilters($viewName);
     }
 
     protected function createViewsPrivateTasks(string $viewName = 'ListTareaProyecto-private'): void
@@ -87,6 +114,7 @@ class ListTareaProyecto extends ListController
             ->addFilterPeriod('fechafin', 'end-date', 'tareas.fechafin')
             ->addFilterAutocomplete('idproyecto', 'project', 'tareas.idproyecto', 'proyectos', 'idproyecto', 'nombre')
             ->addFilterSelect('idfase', 'phase', 'tareas.idfase', $status);
+        $this->addReportFilters($viewName);
 
         // filtro por usuario asignado
         $users = $this->codeModel->all('users', 'nick', 'nick');
@@ -113,6 +141,7 @@ class ListTareaProyecto extends ListController
             ->addFilterPeriod('fechafin', 'end-date', 'tareas.fechafin')
             ->addFilterAutocomplete('idproyecto', 'project', 'tareas.idproyecto', 'proyectos', 'idproyecto', 'nombre')
             ->addFilterSelect('idfase', 'phase', 'tareas.idfase', $status);
+        $this->addReportFilters($viewName);
 
         // filtro por usuario asignado
         $users = $this->codeModel->all('users', 'nick', 'nick');

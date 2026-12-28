@@ -126,6 +126,14 @@
             "controllers": "ReportProyecto",
             "visibility": true
         },
+        "informe-de-tareas.md": {
+            "title": "Informe de tareas",
+            "title_short": "Informe de tareas",
+            "ordernum": 8,
+            "keywords": "tareas, informe, retrasadas, sin asignar, proyectos",
+            "controllers": "ReportTareaProyecto",
+            "visibility": true
+        },
         "agrupar-documentos-por-proyectos.md": {
             "title": "Agrupar Documentos (Presupuestos, Pedidos, Facturas o Albaranes) por Proyectos",
             "title_short": "Agrupar documentos de compra y venta",

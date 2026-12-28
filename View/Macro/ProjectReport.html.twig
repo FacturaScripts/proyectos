@@ -1,0 +1,94 @@
+{#
+ * Piezas comunes de los informes de proyectos y de tareas.
+ *
+ * This file is part of Proyectos plugin for FacturaScripts
+ * Copyright (C) 2026 Carlos Garcia Gomez <carlos@facturascripts.com>
+#}
+
+{# Tarjeta con una cifra del informe #}
+{% macro kpi(label, value, detail, icon, color) %}
+    <div class="col-xl-3 col-sm-6 mb-4">
+        <div class="card border-0 border-start border-4 border-{{ color }} shadow-sm h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <div class="small text-muted">{{ label }}</div>
+                    <div class="h3 mb-0">{{ value }}</div>
+                    <div class="small text-muted">{{ detail }}</div>
+                </div>
+                <i class="{{ icon }} fa-2x text-{{ color }}" aria-hidden="true"></i>
+            </div>
+        </div>
+    </div>
+{% endmacro %}
+
+{# Enlace a la pestaña principal de un listado ya filtrado. Los listados solo aceptan filtros por POST. #}
+{% macro listLink(controller, label, filters, reportFilters, class = '') %}
+    <form action="{{ controller }}" method="post" class="d-inline">
+        <input type="hidden" name="activetab" value="{{ controller }}"/>
+        {% for name, value in filters %}
+            <input type="hidden" name="filter{{ name }}" value="{{ value }}"/>
+        {% endfor %}
+        {% if reportFilters.from %}
+            <input type="hidden" name="filterstartfecha" value="{{ reportFilters.from }}"/>
+        {% endif %}
+        {% if reportFilters.to %}
+            <input type="hidden" name="filterendfecha" value="{{ reportFilters.to }}"/>
+        {% endif %}
+        {% if reportFilters.idempresa %}
+            <input type="hidden" name="filteridempresa" value="{{ reportFilters.idempresa }}"/>
+        {% endif %}
+        <button type="submit" class="btn btn-link p-0 text-start text-decoration-none align-baseline {{ class }}">{{ label }}</button>
+    </form>
+{% endmacro %}
+
+{# Filtros del informe: empresa, si hay más de una, y fechas de creación, con sus etiquetas #}
+{% macro filterForm(url, companies, filters, fromLabel, toLabel) %}
+    <form action="{{ url }}" method="get" class="row g-2 align-items-end">
+        {% if companies %}
+            <div class="col-sm-auto">
+                <label class="form-label small mb-0" for="idempresa">{{ trans('company') }}</label>
+                <select class="form-select form-select-sm" name="idempresa" id="idempresa">
+                    <option value="0">{{ trans('all-companies') }}</option>
+                    {% for company in companies %}
+                        <option value="{{ company.idempresa }}"{{ company.idempresa == filters.idempresa ? ' selected' }}>
+                            {{ company.nombrecorto }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+        <div class="col-sm-auto">
+            <label class="form-label small mb-0" for="from">{{ fromLabel }}</label>
+            <input type="date" class="form-control form-control-sm" name="from" id="from" value="{{ filters.from }}"/>
+        </div>
+        <div class="col-sm-auto">
+            <label class="form-label small mb-0" for="to">{{ toLabel }}</label>
+            <input type="date" class="form-control form-control-sm" name="to" id="to" value="{{ filters.to }}"/>
+        </div>
+        <div class="col-sm-auto">
+            <button type="submit" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-filter me-1" aria-hidden="true"></i>{{ trans('filter') }}
+            </button>
+            {% if filters.from or filters.to or filters.idempresa %}
+                <a href="{{ url }}" class="btn btn-sm btn-secondary">{{ trans('clear') }}</a>
+            {% endif %}
+        </div>
+    </form>
+{% endmacro %}
+
+{# Barra proporcional al máximo de la tabla, con su cifra #}
+{% macro bar(value, max, secondary) %}
+    <div class="d-flex align-items-center">
+        <div class="flex-grow-1 me-2">
+            <div class="rounded {{ secondary ? 'bg-secondary' : 'bg-primary' }}"
+                 style="height: 10px; width: {{ min(100, value * 100 / max) | round(1) }}%"></div>
+        </div>
+        <span class="fw-bold">{{ value }}</span>
+    </div>
+{% endmacro %}
+
+{% macro daysLate(days) %}
+    <span class="badge bg-warning text-dark">
+        {{ days == 1 ? trans('one-day-late') : trans('days-late', {'%days%': days}) }}
+    </span>
+{% endmacro %}
