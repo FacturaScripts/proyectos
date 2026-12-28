@@ -75,6 +75,8 @@ También fija `fechacompletado` al entrar en una fase completada y envía correo
 - Los enlaces a `ListProyecto` son formularios POST, porque el core no lee los filtros de la URL. El estado se envía por su posición en `ListProyecto::statusFilterValues()`; no cambies ese orden, también está en los filtros guardados por los usuarios.
 - `EstadoProyecto::color` es un nombre de color de Bootstrap (`success`), no un color CSS.
 
+`Controller/Informes/ReportTareaProyecto.php`, el informe de tareas, aplica la misma visibilidad: toda consulta sobre `tareas` debe llevar la condición de `visible()`.
+
 ## Al cambiarlo
 
 Cualquier cambio en cómo se guarda un documento con proyecto debe seguir llamando a `rebuild()` y `recalculate()`. Prueba con `Test/main/ProjectTotalManagerTest.php` y `Test/main/ProjectDocumentLinkerTest.php`.

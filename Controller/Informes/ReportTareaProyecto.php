@@ -21,9 +21,11 @@ namespace FacturaScripts\Plugins\Proyectos\Controller\Informes;
 
 use FacturaScripts\Core\Template\Controller;
 use FacturaScripts\Core\Tools;
+use FacturaScripts\Dinamic\Model\Proyecto;
 
 /**
- * Informe de tareas de proyectos. Solo se despliega si el plugin Informes está activado.
+ * Informe de tareas de los proyectos que puede ver el usuario. Solo se despliega si el plugin
+ * Informes está activado.
  */
 class ReportTareaProyecto extends Controller
 {
@@ -78,7 +80,7 @@ class ReportTareaProyecto extends Controller
         ];
 
         // tiempo medio de resolución en días (AVG ignora las tareas sin fecha de completado)
-        $sql = 'SELECT AVG(' . $this->resolutionDays() . ') AS media FROM tareas t';
+        $sql = 'SELECT AVG(' . $this->resolutionDays() . ') AS media FROM tareas t WHERE ' . $this->visible();
         $this->totals['media'] = $this->db()->select($sql)[0]['media'] ?? null;
     }
 
@@ -86,7 +88,7 @@ class ReportTareaProyecto extends Controller
     {
         $sql = 'SELECT f.nombre, f.tipo, COUNT(t.idtarea) AS total'
             . ' FROM tareas_fases f'
-            . ' LEFT JOIN tareas t ON t.idfase = f.idfase'
+            . ' LEFT JOIN tareas t ON t.idfase = f.idfase AND ' . $this->visible()
             . ' GROUP BY f.idfase, f.nombre, f.tipo'
             . ' ORDER BY total DESC';
         $this->tasksByPhase = $this->db()->select($sql);
@@ -100,6 +102,7 @@ class ReportTareaProyecto extends Controller
             . ' SUM(CASE WHEN f.tipo = 1 THEN 1 ELSE 0 END) AS canceled,'
             . ' AVG(' . $this->resolutionDays() . ') AS media'
             . self::FROM
+            . ' WHERE ' . $this->visible()
             . ' GROUP BY t.nick'
             . ' ORDER BY total DESC';
         $this->tasksByUser = $this->db()->select($sql);
@@ -110,7 +113,8 @@ class ReportTareaProyecto extends Controller
         $sql = 'SELECT p.idproyecto, p.nombre, COUNT(*) AS total'
             . self::FROM
             . ' INNER JOIN proyectos p ON p.idproyecto = t.idproyecto'
-            . ' WHERE ' . self::OPEN
+            . ' WHERE ' . $this->visible()
+            . ' AND ' . self::OPEN
             . ' GROUP BY p.idproyecto, p.nombre'
             . ' ORDER BY total DESC';
         $this->projectsWithMostOpenTasks = $this->db()->selectLimit($sql, 10);
@@ -121,7 +125,8 @@ class ReportTareaProyecto extends Controller
         $sql = 'SELECT t.idtarea, t.nombre, t.fechafin, p.nombre AS proyecto'
             . self::FROM
             . ' INNER JOIN proyectos p ON p.idproyecto = t.idproyecto'
-            . ' WHERE ' . self::OPEN
+            . ' WHERE ' . $this->visible()
+            . ' AND ' . self::OPEN
             . ' AND t.fechafin < ' . $this->db()->var2str(Tools::date())
             . ' ORDER BY t.fechafin ASC';
         $this->overdueTasks = $this->db()->select($sql);
@@ -142,8 +147,9 @@ class ReportTareaProyecto extends Controller
             $year = 'EXTRACT(YEAR FROM ' . $column . ')';
             $month = 'EXTRACT(MONTH FROM ' . $column . ')';
             $sql = 'SELECT ' . $year . ' AS anyo, ' . $month . ' AS mes, COUNT(*) AS total'
-                . ' FROM tareas'
-                . ' WHERE ' . $column . ' IS NOT NULL'
+                . ' FROM tareas t'
+                . ' WHERE ' . $this->visible()
+                . ' AND ' . $column . ' IS NOT NULL'
                 . ' GROUP BY ' . $year . ', ' . $month;
 
             foreach ($this->db()->select($sql) as $row) {
@@ -165,12 +171,12 @@ class ReportTareaProyecto extends Controller
         ksort($this->tasksByYear);
     }
 
-    /** Cuenta las tareas que cumplen la condición, o todas si no se indica ninguna. */
+    /** Cuenta las tareas visibles que cumplen la condición, o todas las visibles si no se indica ninguna. */
     private function count(string $where = ''): int
     {
-        $sql = 'SELECT COUNT(*) AS total' . self::FROM;
+        $sql = 'SELECT COUNT(*) AS total' . self::FROM . ' WHERE ' . $this->visible();
         if ($where !== '') {
-            $sql .= ' WHERE ' . $where;
+            $sql .= ' AND ' . $where;
         }
         return (int)($this->db()->select($sql)[0]['total'] ?? 0);
     }
@@ -183,5 +189,11 @@ class ReportTareaProyecto extends Controller
         }
 
         return 'TIMESTAMPDIFF(SECOND, t.fecha, t.fechacompletado) / 86400';
+    }
+
+    /** Condición SQL que limita las tareas a las de los proyectos que puede ver el usuario. */
+    private function visible(): string
+    {
+        return 't.idproyecto IN (' . Proyecto::visibleProjectsSql($this->user, $this->db()) . ')';
     }
 }
