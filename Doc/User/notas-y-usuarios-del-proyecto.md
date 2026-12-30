@@ -16,7 +16,7 @@ La fecha y el usuario se rellenan solos. Las notas de una tarea también se ven 
 
 - Los administradores del programa y el **Administrador** del proyecto lo ven siempre.
 - Si el proyecto **no es privado**, lo ven los usuarios de la misma empresa.
-- Si es **privado**, solo lo ven, además, los usuarios que añadas en la pestaña **Usuarios**. Esa pestaña solo aparece en proyectos privados.
+- Si es **privado**, solo lo ven, además, los usuarios que añadas en la pestaña **Usuarios**. Esa pestaña solo se puede abrir en proyectos privados cuyo estado sea editable; en el resto aparece desactivada.
 
 ![Usuarios de un proyecto privado](../Assets/notas-y-usuarios-del-proyecto/02-usuarios.png)
 

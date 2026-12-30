@@ -27,17 +27,21 @@ Si un proyecto ya ha terminado, cambia su estado a uno cerrado y dejará de apar
 
 ## 🔍 Por estado, cliente y administrador
 
+![Tablas por estado, cliente y administrador y gráfico de proyectos creados por mes](../Assets/informe-de-proyectos/02-desgloses.png)
+
 Estas tablas incluyen también los proyectos cerrados. Pulsa un estado, un cliente o un administrador para abrir el listado de proyectos con ese filtro.
 
 Los clientes y administradores con menos proyectos se suman en **Otros**.
+
+El gráfico **Proyectos creados por mes** muestra los 12 últimos meses. Si filtras por fechas, termina en el mes de **Creados hasta** y no empieza antes del de **Creados desde**.
 
 > Los proyectos rechazados mantienen las ventas y el beneficio de sus presupuestos. Tenlo en cuenta al mirar el beneficio de un cliente o de un administrador.
 
 ## 🔒 Qué proyectos se cuentan
 
-Solo los que puedes ver: los públicos de tu empresa, los que has creado y aquellos en los que participas. Un administrador los ve todos.
+Solo los que puedes ver: los públicos de tu empresa, aquellos en los que eres el **Administrador** y los privados en los que te han añadido como usuario. Un administrador del programa los ve todos.
 
-Tus proyectos privados cuentan en el informe, pero en el listado están en la pestaña **Privado**. Por eso, al pulsar un enlace, el listado puede mostrar menos proyectos que el informe.
+Si no eres administrador del programa, tus proyectos privados cuentan en el informe, pero en el listado están en la pestaña **Privado**. Por eso, al pulsar un enlace, el listado puede mostrar menos proyectos que el informe.
 
 ## Ver también
 

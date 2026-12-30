@@ -29,21 +29,23 @@ Si la tarea ya está hecha, cambia su fase. Si se ha alargado, cambia su fecha d
 
 ## 🔍 Por usuario y por proyecto
 
-Muestran las tareas abiertas de cada uno y cuántas están retrasadas. Pulsa un usuario para ver sus tareas abiertas, o un proyecto para abrirlo en su pestaña de tareas.
+![Tablas de tareas por usuario, proyecto y fase y gráfico por mes](../Assets/informe-de-tareas/02-desgloses.png)
+
+Las dos primeras tablas muestran las tareas abiertas de cada uno y cuántas están retrasadas. Pulsa un usuario para ver sus tareas abiertas, o un proyecto para abrirlo en su pestaña de tareas.
 
 Los usuarios y proyectos con menos tareas se suman en **Otros**.
 
 ## 📅 Por fase y por mes
 
-**Tareas por fase** cuenta todas las tareas, también las de proyectos cerrados.
+**Tareas por fase** cuenta todas las tareas, también las de proyectos cerrados. Pulsa una fase para ver sus tareas en el listado.
 
-El gráfico compara las tareas creadas y las completadas cada mes. La fecha de completado se guarda desde la versión 5.31 del plugin: las tareas completadas antes no la tienen y no aparecen en el gráfico. Si te ocurre, el informe te dice cuántas son.
+El gráfico compara las tareas creadas y las completadas en cada uno de los 12 últimos meses, o en los que marquen las fechas del filtro. La fecha de completado se guarda desde la versión 5.31 del plugin: las tareas completadas antes no la tienen y no aparecen en el gráfico. Si te ocurre, el informe te dice cuántas son.
 
 ## 🔒 Qué tareas se cuentan
 
-Solo las de los proyectos que puedes ver: los públicos de tu empresa, los que has creado y aquellos en los que participas. Un administrador las ve todas.
+Solo las de los proyectos que puedes ver: los públicos de tu empresa, aquellos en los que eres el **Administrador** y los privados en los que te han añadido como usuario. Un administrador del programa las ve todas.
 
-Las tareas de tus proyectos privados cuentan en el informe, pero en el listado están en la pestaña **Privado**. Por eso, al pulsar un enlace, el listado puede mostrar menos tareas que el informe.
+Si no eres administrador del programa, las tareas de tus proyectos privados cuentan en el informe, pero en el listado están en la pestaña **Privado**. Por eso, al pulsar un enlace, el listado puede mostrar menos tareas que el informe.
 
 ## Ver también
 

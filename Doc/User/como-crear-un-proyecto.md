@@ -38,7 +38,7 @@ Cuando el proyecto ya existe aparecen sus pestañas:
 1. **Tareas**: el trabajo del proyecto, con su fase. Mira [Gestión de tareas de proyectos](gestion-de-tareas-de-proyectos.md).
 2. **Notas**: apuntes del proyecto. Mira [Notas y usuarios de un proyecto](notas-y-usuarios-del-proyecto.md).
 
-También están **Archivos**, **Usuarios** (solo en proyectos privados) y los grupos **Compras**, **Ventas** y **Contabilidad** (con los **Asientos**), con los documentos vinculados: mira [Agrupar documentos por proyectos](agrupar-documentos-por-proyectos.md). Con el plugin Servicios activo, los **Servicios** del proyecto están dentro del grupo **Ventas**.
+También están **Archivos**, **Usuarios** (desactivada si el proyecto no es privado) y los grupos **Compras**, **Ventas** y **Contabilidad** (con los **Asientos**), con los documentos vinculados: mira [Agrupar documentos por proyectos](agrupar-documentos-por-proyectos.md). Con el plugin Servicios activo, los **Servicios** del proyecto están dentro del grupo **Ventas**.
 
 > ⚠️ Si el estado del proyecto no es editable (por ejemplo Completado o Rechazado), el formulario queda bloqueado salvo el propio campo **Estado**.
 

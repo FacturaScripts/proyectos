@@ -26,10 +26,9 @@ Entra en **Proyectos → Tareas**. Aquí tienes tres pestañas:
 
 1. **Mis tareas**: las asignadas a ti.
 2. **Privado**: las de los proyectos privados en los que participas.
+3. **Todas las tareas**: pulsa **Filtros** y cambia este desplegable a **Tareas abiertas**, **Tareas retrasadas** o **Sin asignar** para ver solo esas. Ninguna de las tres incluye las de proyectos cerrados.
 
-En los filtros, cambia **Todas las tareas** por **Tareas abiertas**, **Tareas retrasadas** o **Sin asignar** para ver solo esas. Ninguna de las tres incluye las de proyectos cerrados.
-
-En la pestaña **Tareas**, un administrador ve todas; el resto, solo las de proyectos que puede ver. Si creas una tarea desde aquí, elige el proyecto en el formulario.
+En la pestaña **Tareas**, un administrador ve todas; el resto, solo las de los proyectos públicos de su empresa. Si creas una tarea desde aquí, elige el proyecto en el formulario.
 
 ## Ver también
 

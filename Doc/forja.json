@@ -37,12 +37,12 @@
             "idpublication": 2653,
             "assets": {
                 "Assets/estados-de-proyectos/01-estados.png": {
-                    "url": "/MyFiles/2026/12/9520_forja_hetbaxlbne_01_estados.png?myft=bb9537928e059241bb7cefef2940026faa6bfa91f478bef1fa4ea153f6ad97f2",
-                    "sha256": "a1e4f9a2284fa5990b849eee9c2b115fbf44842486fda6ce6b0bd3bea5ceef05"
+                    "url": "/MyFiles/2026/12/10395_forja_dnnwaimw4o_01_estados.png?myft=ff9c6eb8f5e29a1e71c59e0a95ae7abd0d8a765515068e2dd96acbc5ada62197",
+                    "sha256": "3eb837a74d7cb15c1fd7166dd0ad0022a7d3a86754dc0c122fa1b51656e2b149"
                 },
                 "Assets/estados-de-proyectos/02-filtro-estado.png": {
-                    "url": "/MyFiles/2026/12/9521_forja_pqtkcbrnky_02_filtro_estado.png?myft=e97d3ea98a7d3b1a9a0f1a00266cc989455cd9cbd6565451396323ec63277932",
-                    "sha256": "bc969d3a3a7d6a7f3c47b42960152c23779e55ea26d6a43031cdc1a7a5f853a4"
+                    "url": "/MyFiles/2026/12/10396_forja_yqpfkxny0d_02_filtro_estado.png?myft=870c4748f9782cf2d8a78a8cdc440c673318d674cc261e6b54aedcbd232e7ec5",
+                    "sha256": "89ee2728bcce0834b13564c2700a4c59bea1421a265250caec6d30409ce09770"
                 }
             }
         },
@@ -56,16 +56,16 @@
             "idpublication": 2652,
             "assets": {
                 "Assets/gestion-de-tareas-de-proyectos/01-pestana-tareas.png": {
-                    "url": "/MyFiles/2026/12/9522_forja_hauefaxo7l_01_pestana_tareas.png?myft=6db97e4d400c2df013339caa7f06b87ecaa7a81746c275f835de12f61cf0144a",
-                    "sha256": "7a7646c2b2b770fbeb8a1948c6b9df8dcf8d5e61bee0d8c176dc56ce5861c955"
+                    "url": "/MyFiles/2026/12/10392_forja_7u2fpudpwz_01_pestana_tareas.png?myft=6078cda00a8fa3ce5fd89186336e380769222a7ba83713cb2928acd416a86669",
+                    "sha256": "67860e7c88250bd5d1c7bd7c3e1501277bdc0157cc05566ce010a2223005d110"
                 },
                 "Assets/gestion-de-tareas-de-proyectos/02-formulario-tarea.png": {
-                    "url": "/MyFiles/2026/12/9523_forja_ibpbknvmm0_02_formulario_tarea.png?myft=12a709a11112be1f65f661af5384b5d9fc54c11bb67c626932644bd82c02c808",
-                    "sha256": "df7aa2459953f559888619f2fc1d1d1f3533d5b374b62b632e309f25109f2bd6"
+                    "url": "/MyFiles/2026/12/10393_forja_hw8tc11r4i_02_formulario_tarea.png?myft=cecda68f4cc75b117c817e6b51456f68300cceadbdf4628dc827e1474ed17365",
+                    "sha256": "7b313a2e61b2227f240308ed4e24cb6bbf85f8c4087e967495ecd7f2097dff04"
                 },
                 "Assets/gestion-de-tareas-de-proyectos/03-listado-tareas.png": {
-                    "url": "/MyFiles/2026/12/9524_forja_7k6uvekchn_03_listado_tareas.png?myft=2b82feeca2a2283bd247a54b32259216c756fcc50b694ec28ddafe7aa21f5624",
-                    "sha256": "1b481523a3058faefe7317fee244d696c081a440b6fa64f8eed3e63733d550fa"
+                    "url": "/MyFiles/2026/12/10394_forja_g8cch0xu5x_03_listado_tareas.png?myft=a757583be9f4d60152f8bcf39ea95ad3b4cc12c863946584a7852eb578d01e77",
+                    "sha256": "47672bc3bda58282c27470c5c6a374ba44181e1ef9ec07e93ccb0b2391725fcd"
                 }
             }
         },
@@ -79,8 +79,8 @@
             "idpublication": 2654,
             "assets": {
                 "Assets/fases-de-tareas/01-fases.png": {
-                    "url": "/MyFiles/2026/12/9525_forja_vcglcpucxd_01_fases.png?myft=89712825f8cec2e0972c4b86b203abe6ac4e730f464bb0c1351f988bf5b73580",
-                    "sha256": "8678871fd0d9a51c3cf3cd66c6f2faa3cdd95a5ce2ae0b2f9133a63ece8be3d5"
+                    "url": "/MyFiles/2026/12/10397_forja_bovtm4gpgp_01_fases.png?myft=020718ff424f405b1df6dfc193a687774889136cf82bb7a85eabe01a283f9962",
+                    "sha256": "533b73fba0296557fb5180f23e7d515fad6c50607992679cf745f0cf4a5d2152"
                 }
             }
         },
@@ -94,8 +94,8 @@
             "idpublication": 5195,
             "assets": {
                 "Assets/kanban-de-proyectos/01-kanban.png": {
-                    "url": "/MyFiles/2026/12/9526_forja_t8f9ndhuwa_01_kanban.png?myft=ee4010d0dfc28f5d1ee2f3fb4fe6820dccc1aed838f56e22a6345f48027d4648",
-                    "sha256": "3a34f05af1a9497714c8465fa6e2ba7b635c4592195c3e10a0e0040ba95dd50e"
+                    "url": "/MyFiles/2026/12/10398_forja_6u5i2sveno_01_kanban.png?myft=58e2f182fe8a25ce73f1363d371a9add625eaa4dd9925981bcf5b0550415abd0",
+                    "sha256": "dc82dfadc9033a1f46fa171d246b79ee872de1071e838ff181cace57d518967a"
                 }
             }
         },
@@ -109,12 +109,12 @@
             "idpublication": 5196,
             "assets": {
                 "Assets/notas-y-usuarios-del-proyecto/01-notas.png": {
-                    "url": "/MyFiles/2026/12/9527_forja_xkokzs8yuc_01_notas.png?myft=e2edcf51c9e5d71a5ea1267589ec9aa4072688913873b82fc947a6c6c22020ba",
-                    "sha256": "b7239e32a04ddd88cbfaf6383fa1568cc4e28a6380186b90fcd68944184e8aac"
+                    "url": "/MyFiles/2026/12/10399_forja_pjj0wa6xt8_01_notas.png?myft=0987e3a0f564e4a8e929ef50fb363e53c740274b9d3dee3dcc26d391eeb41472",
+                    "sha256": "f718126af843ccd8e2209f7f1215b9cbb19904a771370f5a6d3bfb479a3dc55d"
                 },
                 "Assets/notas-y-usuarios-del-proyecto/02-usuarios.png": {
-                    "url": "/MyFiles/2026/12/9528_forja_rvmgg4hts0_02_usuarios.png?myft=04248047a69b954ad93d9330943bb83f8ddc90fcf5aa0aebfa88d2f199835378",
-                    "sha256": "fa69b186e61d22dfe5d5599005679a8e1c20b7ec4134cdf490678f566e4dc109"
+                    "url": "/MyFiles/2026/12/10400_forja_3nf5xftegd_02_usuarios.png?myft=3000b9cad6380d2f156388f7b8dccb630772694992e599066d5ebd983be7445b",
+                    "sha256": "e076cc55be7d3ed73998b3ddf01a167b10411673e39c6ce2aea2c71326c3349b"
                 }
             }
         },
@@ -124,7 +124,18 @@
             "ordernum": 7,
             "keywords": "proyectos, informe, beneficio, fuera de plazo, pendiente de facturar",
             "controllers": "ReportProyecto",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5476,
+            "assets": {
+                "Assets/informe-de-proyectos/01-informe.png": {
+                    "url": "/MyFiles/2026/12/10388_forja_3rhqpvrv0u_01_informe.png?myft=3905f05ab7161d2a363f188041ffb2c1a1d9baad52e7501227d2f9906c5dfded",
+                    "sha256": "d6e93a3e692af0fe5bedc0bc013b3293706a6def835e11a12b7da5b7c06ded0b"
+                },
+                "Assets/informe-de-proyectos/02-desgloses.png": {
+                    "url": "/MyFiles/2026/12/10389_forja_wqq4zlbgh2_02_desgloses.png?myft=52a4b32128a2acee960560d761b0bcba85243795077a1cd9b4ecf522038efc08",
+                    "sha256": "cc9d02ad3a1f308c21cc73a18809aa0f98e514a816c7435e2b35853d80ff08bd"
+                }
+            }
         },
         "informe-de-tareas.md": {
             "title": "Informe de tareas",
@@ -132,7 +143,18 @@
             "ordernum": 8,
             "keywords": "tareas, informe, retrasadas, sin asignar, proyectos",
             "controllers": "ReportTareaProyecto",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5477,
+            "assets": {
+                "Assets/informe-de-tareas/01-informe.png": {
+                    "url": "/MyFiles/2026/12/10390_forja_ahiyxfpkd3_01_informe.png?myft=f134c68ddd446fdc7cea89d45909b6a2c4494d0f1bebd4eded6e21f325367f06",
+                    "sha256": "44877a42636725d0f5f70b1a2921a7aa52a880774d74db70a9209de8c865a5a0"
+                },
+                "Assets/informe-de-tareas/02-desgloses.png": {
+                    "url": "/MyFiles/2026/12/10391_forja_yiml716kua_02_desgloses.png?myft=8043944ee97ab2ecd833bc24bf98e74ec7b4e71f473e0e8210c52b287ae54997",
+                    "sha256": "48a2af5a2856e5efbef3d2c26c4083dc3ddf10fdd779c973be799a59d57eb973"
+                }
+            }
         },
         "agrupar-documentos-por-proyectos.md": {
             "title": "Agrupar Documentos (Presupuestos, Pedidos, Facturas o Albaranes) por Proyectos",
@@ -148,8 +170,8 @@
                     "sha256": "c926f6bc079620d39f9345257fbe6ad81105c7d7ec66d814d8529fbbb4ac8fed"
                 },
                 "Assets/agrupar-documentos-por-proyectos/02-vincular.png": {
-                    "url": "/MyFiles/2026/12/9530_forja_sv6y2liepp_02_vincular.png?myft=48c43259ea34fdff15e6ff228b6b09b5ec7cbece5af72f640b9120f9081c3931",
-                    "sha256": "400a908ca963a0363f71b7115a73b6b8d6e38ea24f0a97689ec48ae7e623b946"
+                    "url": "/MyFiles/2026/12/10401_forja_ffgkojq9lv_02_vincular.png?myft=6e565445107f91578dbae2661649da70a413513d80e261ec3ece6b4d95e4f790",
+                    "sha256": "2bfe0c2dd71f588c2bbfd7e361b0c8f998c8fc9f064b80fc68160ecd11a1fd13"
                 },
                 "Assets/agrupar-documentos-por-proyectos/03-totales.png": {
                     "url": "/MyFiles/2026/12/9837_forja_om2pg0gpmh_03_totales.png?myft=6639554618a97bebc267dec103be09c542402f0c3a1812783f2f72d7d04b7e37",

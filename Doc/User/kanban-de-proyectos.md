@@ -11,7 +11,7 @@ Entra en el menú **Proyectos → Kanban**, o desde la pestaña **Tareas** de un
 3. Columna de una fase, con el número de tareas que contiene.
 4. Tarjeta de una tarea: el título abre su ficha.
 
-Bajo el selector aparecen el nombre del proyecto (con enlace a su ficha), su descripción, las fechas, el cliente, el administrador y el estado.
+Bajo el selector aparecen el nombre del proyecto (con enlace a su ficha), su descripción, las fechas, el código del cliente, el administrador y el estado.
 
 ## 🧱 Columnas y tarjetas
 
